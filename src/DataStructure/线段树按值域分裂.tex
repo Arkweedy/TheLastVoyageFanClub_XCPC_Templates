@@ -1,0 +1,17 @@
+\textbf{用法}\quad 先用 \verb|a.init(n)| 建空树，值域为 $[0,n-1]$，$n\ge 1$。
+\verb|a.apply(x,v)| 给值 $x$ 的出现次数加 $v$。
+\verb|a.split(l,r)| 将闭区间 $[l,r]$ 内的全部副本移入返回的新树，原树保留区间外的元素。
+
+\begin{minted}[linenos=false]{cpp}
+segtree a;
+a.init(6);
+a.apply(2, 3); a.apply(5, 1);  // a = {2,2,2,5}
+auto b = a.split(2, 2);        // a = {5}，b = {2,2,2}
+assert(b.query(2, 2) == 3 && a.kth(1) == 5);
+a.join(b);                     // a 收回全部元素，b 失效
+\end{minted}
+
+\textbf{注意}\quad \verb|query(l,r)| 返回闭区间内的元素个数。\verb|kth(k)| 从第 $1$ 小起算，
+返回值域坐标，越界返回 $-1$，要求各值的出现次数非负。拆走整个值域后，原树仍是可查询、可插入的空树。
+各树共用节点池，直接复制对象会共享根。\verb|a.join(b)| 要求两棵独立的树值域相同。
+合并后若要复用 \verb|b|，先用 \verb|b.init(n)| 建立新的空根。

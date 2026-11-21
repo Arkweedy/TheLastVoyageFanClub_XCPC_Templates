@@ -1,0 +1,15 @@
+\textbf{用法}\quad \verb|split(x,y,k,op)| 将一棵多重集拆成两棵。原根
+\verb|x| 保留 $k$ 个元素，其余的移入新根 \verb|y|。
+$op=0$ 时保留最小的 $k$ 个，$op=1$ 时保留最大的 $k$ 个。相同值的多个副本可以拆开。
+
+\begin{minted}[linenos=false]{cpp}
+int x = 0, y = 0;
+for (int v : {2, 2, 2, 5}) insert(x, 0, 6, v);
+split(x, y, 2, 0);        // x = {2,2}，y = {2,5}
+x = merge(x, y, 0, 6);    // 两棵树的值域都为 [0,6)
+y = 0;
+\end{minted}
+
+\textbf{注意}\quad \verb|insert| 和 \verb|merge| 使用左闭右开值域。分裂时传入独立的空根
+\verb|y = 0|，且 $0 \le k \le$ \verb|cnt[x]|。合并会复用两棵树的节点，应接住返回的根，
+再清空被并入的根。节点池只增不减，容量 \verb|M| 要计入历次插入和分裂新建的节点。
