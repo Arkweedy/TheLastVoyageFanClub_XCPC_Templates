@@ -1,0 +1,5 @@
+\paragraph*{调用} \texttt{stirlingCol(5,2,1)} 得 $(0,0,1,3,11,50)$，\texttt{stirlingCol(5,2,2)} 得 $(0,0,1,3,7,15)$。下标是 $n$。$k=0$ 时只有下标 $0$ 为 $1$，$k>N$ 时整列为 $0$。
+
+\paragraph*{抄写范围} 将所需函数放在 Poly Toolkit 的 \texttt{solve()} 前。快速算法均用 \texttt{poly} 与模数 $P=998244353$。第一类整行还需 \texttt{taylorShift} 和 \texttt{mulT}，第二类整行需 \texttt{comb}、\texttt{power}，整列需 \texttt{comb}、\texttt{log}、\texttt{exp}。这里用牛顿迭代的 \texttt{exp}。若改用工具库的 \texttt{pow}，它会调用分治版 \texttt{exp2}，耗时 $O(m\log^2 m)$。
+
+\paragraph*{规模} 输入均为非负整数。阶乘下标须小于 $P$，每次 NTT 补齐后的长度须不超过 $2^{22}$（当前 \texttt{MAX\_LEN=22}）。对上述快速接口，行的 $n$ 或列的 $N$ 小于 $2^{21}$ 是统一的充分条件。

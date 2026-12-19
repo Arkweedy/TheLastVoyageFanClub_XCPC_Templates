@@ -1,0 +1,5 @@
+若限制哪些边能出现，同样大小的两个点集不一定等价，需把点数下标换成集合下标。对 $S\subseteq V$，设 $g[S]$ 为在 $S$ 内任意组装的总权，$f[S]$ 为恰成一块的总权。要求跨块不选边的权为 $1$，整体的权等于各块权之积，且 $g[\varnothing]=1$。固定 $a=\min S$，枚举唯一包含它的块 $T$。
+\[
+ f[S]=g[S]-\sum_{\substack{a\in T\subsetneq S}} f[T]g[S\setminus T],\qquad f[\varnothing]=0.
+\]
+代码令 $u=S\setminus T$，只枚举去掉最低位后的非空子集。时间 $O(3^n)$，空间 $O(2^n)$，只依赖 \texttt{P}，数组长 $2^n$，$n<31$。

@@ -1,0 +1,17 @@
+\texttt{graphCounts(N)} 一次返回四个数组。均已乘回阶乘，下标就是点数，截断长度为 $N+1$。若只求一类，保留对应输入和返回式即可。表中 $q_i=2^{\binom i2}$，$a_i=q_i/i!$，$b_i=1/(i!q_i)$，$d_i=(-1)^ib_i$。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\toprule
+字段 & 计数对象 & 求 EGF 的运算 & $n=0,1,2,3,4$\\
+\midrule
+\texttt{connected} & 无向连通图 & $\log a$ & $0,1,1,4,38$\\
+\texttt{dag} & 有向无环图 & $\mathcal L^{-1}(1/d)$ & $1,1,3,25,543$\\
+\texttt{strong} & 强连通有向图 & $-\log(\mathcal L^{-1}(1/a))$ & $0,1,1,18,1606$\\
+\texttt{bipartite} & 无向二分图 & $\exp(\frac12\log(\mathcal L^{-1}(b^2)))$ & $1,1,2,7,41$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\texttt{restore} 按项乘 $q_i$，\texttt{count} 按项乘 $i!$。用 $q_{i+1}=2^iq_i$ 同步递推 $q_i$ 和逆元。依赖 Poly Toolkit 的 \texttt{comb}、\texttt{poly}、\texttt{inv/log/exp}。时间 $O(N\log N)$，空间 $O(N)$。
+
+\paragraph*{调用} \texttt{auto g = graphCounts(1000)} 后取 \texttt{g.strong[1000]}。若求连通二分图，只需将返回式最后一项换成 \texttt{count(two.log(m) * half)}。当前工具库的 NTT 最大长度为 $2^{22}$，本函数取 $N<2^{21}$ 可满足长度限制。

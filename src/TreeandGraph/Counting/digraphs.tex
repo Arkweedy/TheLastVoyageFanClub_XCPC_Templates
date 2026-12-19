@@ -1,0 +1,34 @@
+有向图中每对不同点的两个方向独立，允许反向边同时出现，无自环。记 $q_n=2^{\binom n2}$，定义系数缩放
+\[
+ \mathcal L\left(\sum a_n x^n\right)=\sum\frac{a_n}{q_n}x^n,\qquad
+ q_n=q_iq_{n-i}\,2^{i(n-i)}.
+\]
+把 $i$ 点结构放在左边，剩下的放在右边，只允许自由添加从左到右的边。跨边有 $2^{i(n-i)}$ 种，恰由上式消去。因而先分别做 $\mathcal L$，相乘再做 $\mathcal L^{-1}$，就能把这批跨边算进去。
+
+\paragraph*{DAG 的源点容斥} 非空 DAG 至少有一个入度为零的点。钦定 $i$ 个点都是源，它们之间没有边，向外的边任意，其余点仍为 DAG。真有 $r$ 个源的图被选了 $\binom ri$ 次，故用 $\sum_{i\ge1}(-1)^{i+1}\binom ri=1$。
+\[
+ d_0=1,\qquad d_n=\sum_{i=1}^n(-1)^{i+1}\binom ni 2^{i(n-i)}d_{n-i}.
+\]
+移项后除以 $n!q_n$，得到普通卷积。设 $D$ 为 $d_n$ 的 EGF，则
+\[
+ \sum_{i=0}^n\frac{(-1)^i}{i!q_i}\frac{d_{n-i}}{(n-i)!q_{n-i}}=[n=0],
+ \qquad \mathcal L(D)=\frac1{\mathcal L(e^{-x})}.
+\]
+若要\textbf{恰有} $k$ 个源，设 $a_i=\binom ni2^{i(n-i)}d_{n-i}$，则答案为 $\sum_{i=k}^n(-1)^{i-k}\binom ik a_i$。因为一张有 $r$ 个源的图对 $a_i$ 贡献 $\binom ri$，反演后的总贡献为 $\binom rk(1-1)^{r-k}$。给定拓扑序可选 $q_n$ 种边集，枚举所有拓扑序会把一张图重复计入。
+
+\paragraph*{强连通图} 把源点换成缩点 DAG 的源 SCC。选出若干个源 SCC，它们内部强连通，彼此之间无边，向剩余点可任意连边，且剩余点不能连回。用 $S$ 表示强连通图 EGF，全部有向图为 $A=\sum q_n^2 x^n/n!$。每个被选源块带 $-1$，故左边选出的无序块集合为 $\exp(-S)$。一张有 $r$ 个源块的图总权为 $(1-1)^r$，仅空图留下。
+\[
+ \mathcal L(\exp(-S))\,\mathcal L(A)=1,\qquad
+ S=-\log\!\left(\mathcal L^{-1}\!\left(\frac1{\mathcal L(A)}\right)\right).
+\]
+这里 $\mathcal L(A)=\sum q_n x^n/n!$，可复用无向图总数。弱连通只需忽略方向拆块，EGF 为 $\log A$。要求所有 SCC 的大小属于某集合，先截选 $S$ 中允许的次数得到 $B$，再用 $\mathcal L^{-1}(1/\mathcal L(e^{-B}))$。取 $B=x$ 即 DAG，取 $B=yS$ 可标记 SCC 数。
+
+\paragraph*{竞赛图} 每对点恰一条有向边，任意两个 SCC 间方向一致，缩点后形成唯一全序。故总 EGF $F=\sum q_nx^n/n!$ 是强连通竞赛图 $J$ 的有序序列，$F=1/(1-J)$。于是 $J=1-1/F$，恰有 $k$ 个 SCC 用 $J^k$。传递竞赛图只含单点 SCC，共 $n!$ 张。
+
+\paragraph*{指定根可达所有点} 令 $p_n$ 计从指定根可达全图的有向图。按根的实际可达集大小 $j$ 分类，集内递归，集外任意。从内到外不能有边，从外到内每条边可选。于是 $p_1=1$ 且
+\[
+ p_n=q_n^2-\sum_{j=1}^{n-1}\binom{n-1}{j-1}p_j q_{n-j}^2\,2^{j(n-j)}.
+\]
+例如 $n=2$ 时有 $2$ 张满足指定根可达全图，只有 $1$ 张强连通。若要“存在某个点能到达所有点”，等价于缩点 DAG 只有一个源。按上述源块容斥，把 $\exp(-S)$ 换成 $\exp((y-1)S)$ 再与右边的 $A$ 做相同的跨边乘积，取 $[y]$ 即可。
+
+按边数计时，把跨边的 $2$ 换成 $1+z$，$q_n$ 改成 $(1+z)^{\binom n2}$，再取 $[z^m]$。此替换适用于 DAG 与强连通图的推导。可查 \href{https://arxiv.org/abs/1903.09454}{de Panafieu、Dovgal 的 \emph{Symbolic Method and Directed Graph Enumeration}}。

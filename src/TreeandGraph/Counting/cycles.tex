@@ -1,0 +1,39 @@
+把每个点的唯一出边写成 $v\to f(v)$，允许自环。沿出边走终会重复，每个弱连通块恰有一个有向环，其余点沿边走向环。删环边后，环点正好是指定根集。以下用标号有根树 $R=xe^R$，环长允许集合记为 $L$。
+
+\paragraph*{先数一个环} 取 $j$ 棵有根树，将根排成有向环。有序排列的 $j$ 个旋转等价，故贡献 $R^j/j$。若是简单无向环，还要除以翻转的 $2$，且 $j\ge3$。这两种计数在长度 $1,2$ 时不能混用。
+\[
+ \begin{array}{ll}
+ \text{一个映射连通块}& C_L=\displaystyle\sum_{j\in L} R^j/j,\\[2pt]
+ \text{任意多个块，按块数标记}& F_L(x,y)=\exp(y C_L),\\[2pt]
+ \text{环长不限的映射}& C=-\log(1-R),\quad F(x,1)=(1-R)^{-1}.
+ \end{array}
+\]
+$n![x^n]F(x,1)=n^n$，因为每个点独立选像。禁自环将 $C$ 减去 $R$，答案变成 $(n-1)^n$。若要求每点入度也为 $1$，树只能是单点，把 $R$ 换成 $x$ 就得到置换。再禁掉长度 $1,2$ 的环，得到 $\exp(-x-x^2/2)/(1-x)$。
+
+\paragraph*{恰有 $r$ 个环点和 $k$ 个弱连通块} 先从 $n$ 点中选出 $r$ 个环点。它们的出边构成恰有 $k$ 个轮换的置换，贡献无符号第一类斯特林数 $c(r,k)$。剩余边构成指定根森林。记
+\[
+ A(n,r)=
+ \begin{cases}r n^{n-r-1},&1\le r<n,\\1,&r=n.\end{cases}
+ \qquad
+ f(n,r,k)=\binom nr c(r,k) A(n,r).
+\]
+只限环点数，把 $c(r,k)$ 换成 $r!$。还要求连通则换成 $(r-1)!$。只限制块数，对 $1\le r\le n$ 求和，整列 $c(r,k)$ 可用第 \pageref{math:stirling} 页的 \texttt{stirlingCol(n,k,1)}。例如 $n=4,r=2$ 时，两个环点组成一个二环或各有自环，分别有 $\binom42\cdot 8=48$ 种。
+
+\paragraph*{限制入度} 若允许的入度为集合 $D$，非环点全部入边来自孩子，令 $T=x\sum_{d\in D}T^d/d!$。环点已有一条来自前驱的入边，环上的装饰改用 $B=x\sum_{d\in D,d\ge1}T^{d-1}/(d-1)!$。把 $C_L$ 中的 $R$ 换成 $B$ 即可。自环同时贡献一次入度和一次出度。
+
+\paragraph*{无向基环树} 连通简单图有 $n$ 点 $n$ 边，环长 $r\ge3$。选环点、排无向环、挂森林，得到
+\[
+ U_{n,r}=\binom nr\frac{(r-1)!}{2}A(n,r),\qquad
+ U(x)=\frac12\left(\log\frac1{1-R}-R-\frac{R^2}{2}\right).
+\]
+例如 $n=4$ 时三角形挂一个点有 $12$ 种，四环有 $3$ 种。每个分量至多有一个环的简单无向图称为伪森林，其 EGF 为 $\exp(R-R^2/2+U)$。只含环的二正则简单图取 $R=x$ 后用 $\exp U$。
+
+\paragraph*{有向环与无向环} 在给定点集上，$n\ge3$ 时哈密顿环有向为 $(n-1)!$ 种，无向为 $(n-1)!/2$ 种。若指定起点但按行走序列区分方向，无向情形也有 $(n-1)!$ 种。
+
+\paragraph*{环外还有多少点} 每个映射的环点数等于所有有向环长度之和。用 $z$ 标记环点，$y$ 标记弱连通块，得到
+\[
+ F(x,y,z)=\exp\left(y\sum_{j\ge1}\frac{(zR)^j}{j}\right)=(1-zR)^{-y}.
+\]
+用 $z\partial_z$ 后令 $z=y=1$ 得 $R/(1-R)^2$，其第 $n$ 项乘 $n!$ 再除以 $n^n$ 就是均匀随机映射的期望环点数。若题目给出每种环长要有 $m_j$ 个，则相应 EGF 为 $\prod_{j\ge1}(R^j/j)^{m_j}/m_j!$。
+
+\paragraph*{只问某一点落在环上} 由标号对称性，把恰有 $r$ 个环点的总数乘 $r/n$ 即可。若要求给定的 $a$ 个点都在环上，则把选环点的 $\binom nr$ 改成 $\binom{n-a}{r-a}$。参见 \href{https://ac.cs.princeton.edu/home/AC.pdf}{Flajolet 与 Sedgewick 的 \emph{Analytic Combinatorics}}。

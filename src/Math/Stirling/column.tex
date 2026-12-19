@@ -1,0 +1,21 @@
+固定 $k$，一次求出 $T(0,k),\ldots,T(N,k)$。整行给每组一个权，整列则先数\textbf{一个组}，再拼成 $k$ 组。设 $r$ 个指定元素组成一组有 $w_r$ 种方法，写成指数生成函数
+\[
+ A(x)=\sum_{r\ge 1} w_r\frac{x^r}{r!}.
+\]
+为什么要除以 $r!$？先将 $k$ 个组编号，固定各组大小 $r_1,\ldots,r_k\ge 1$，总和为 $n$。分配标号有 $n!/\prod_i r_i!$ 种方法，再乘各组内部的方案数。每种无序分组恰好被编号 $k!$ 次，故
+\[
+ T(n,k)=\frac{1}{k!}\sum_{r_1+\cdots+r_k=n}
+ \frac{n!}{r_1!\cdots r_k!}\prod_{i=1}^k w_{r_i}
+ =\frac{n!}{k!}[x^n]A(x)^k.
+\]
+第一类取 $w_r=(r-1)!$，第二类取 $w_r=1$，代入得到
+\[
+ \sum_{n\ge k}c(n,k)\frac{x^n}{n!}=\frac{(-\log(1-x))^k}{k!},\qquad
+ \sum_{n\ge k}S(n,k)\frac{x^n}{n!}=\frac{(e^x-1)^k}{k!}.
+\]
+\paragraph*{怎样调用多项式对数} 两个 $A$ 的常数项都为 $0$，先提出一个 $x$。令 $f=A/x$，则 $f_0=1$。第一类 $f_i=1/(i+1)$，第二类 $f_i=1/(i+1)!$。因 $A^k=x^kf^k$，当 $1\le k\le N$ 时只需算 $m=N-k+1$ 项。
+\[
+ g(x)=\frac{\exp(k\log f(x))}{k!}\bmod x^m,\qquad
+ T(n,k)=n!\,[x^{n-k}]g(x)\quad(k\le n\le N).
+\]
+因此读出 \texttt{g[n-k]} 时要乘 $n!$。$n<k$ 的位置保持为 $0$。时间 $O(N+m\log m)$，空间 $O(N)$。

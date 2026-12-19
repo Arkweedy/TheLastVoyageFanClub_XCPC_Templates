@@ -1,0 +1,15 @@
+固定 $n$，给每个轮换赋权 $x$。新开轮换乘 $x$，插入已有轮换乘 $n-1$。对递推式求和得
+\[
+ F_n(x)=\sum_{k=0}^n c(n,k)x^k
+       =(x+n-1)F_{n-1}(x)=\prod_{i=0}^{n-1}(x+i),\qquad F_0=1.
+\]
+\textbf{如何只递归一半？} 令 $m=\lfloor n/2\rfloor$。前 $m$ 项的积为 $F_m(x)$，接下来 $m$ 项的每个因子都比对应的前项多 $m$。例如 $F_6=x(x+1)(x+2)\cdot(x+3)(x+4)(x+5)$。因此
+\[
+ F_{2m}(x)=F_m(x)F_m(x+m),\qquad F_{2m+1}(x)=(x+2m)F_{2m}(x).
+\]
+对 $f(x)=\sum_i a_i x^i$ 用二项式展开，平移后的系数为
+\[
+ [x^j]f(x+m)=\sum_{i\ge j} a_i\binom{i}{j}m^{i-j}
+ =\frac{1}{j!}\sum_{i\ge j}(i!a_i)\frac{m^{i-j}}{(i-j)!}.
+\]
+把第二个序列反转即可卷积。\texttt{taylorShift(f,m)} 用 \texttt{mulT} 完成这一步，\texttt{f.shift(m)} 则会乘 $x^m$。递归只求一次 $F_m$，故 $D(n)=D(\lfloor n/2\rfloor)+O(n\log n)=O(n\log n)$，空间 $O(n)$。

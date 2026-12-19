@@ -1,0 +1,13 @@
+\paragraph*{整行调用} \texttt{stirling1Row(4)} 得 $(0,6,11,6,1)$，\texttt{stirling2Row(4)} 得 $(0,1,7,6,1)$。下标为 $k$，两者第 $0$ 行均为 $(1)$。有符号第一类 $s(n,k)=(-1)^{n-k}c(n,k)$。当 $n-k$ 为奇数时，令 \texttt{a[k]=(P-a[k])\%P}。
+
+\paragraph*{计数与换基} 满射数为 $k!S(n,k)$，集合划分总数为 $B_n=\sum_k S(n,k)$。若每个轮换可独立染 $q$ 种颜色，则方案数为 $\sum_k c(n,k)q^k=q(q+1)\cdots(q+n-1)$。
+
+记 $x^{\underline k}=x(x-1)\cdots(x-k+1)$，空积为 $1$。将 $n$ 个不同的球放入 $x$ 个有标号盒。按非空盒数 $k$ 分类，先分成 $k$ 组，再给各组分配不同的盒子，即得左式。反向展开下降幂得右式。
+\[
+ x^n=\sum_{k=0}^n S(n,k)x^{\underline k},\qquad
+ x^{\underline n}=\sum_{k=0}^n s(n,k)x^k.
+\]
+\paragraph*{幂和} 代入 $t^{\underline k}=k!\binom{t}{k}$，再用 $\sum_{t=0}^M\binom{t}{k}=\binom{M+1}{k+1}$，用第二类第 $n$ 行可得
+\[
+ \sum_{t=0}^M t^n=\sum_{k=0}^n S(n,k)k!\binom{M+1}{k+1}.
+\]

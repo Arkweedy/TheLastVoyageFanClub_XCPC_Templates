@@ -1,0 +1,18 @@
+点的标号可任意重排，只计同构类。普通生成函数（OGF）直接存个数。设 $r_n$ 计有根树，$u_n$ 计无根树，均不含空树。删根后每一种子树可以重复任意次，大小 $d$ 的子树有 $r_d$ 种，故
+\[
+ R(x)=x\prod_{d\ge1}(1-x^d)^{-r_d}
+     =x\exp\left(\sum_{j\ge1}\frac{R(x^j)}{j}\right).
+\]
+第二式对乘积取对数并展开 $-\log(1-x^d)$ 即得。对 $R/x$ 做对数求导，乘回 $R$ 比较系数，得 $r_1=1$ 以及
+\[
+ b_i=\sum_{d\mid i}d r_d,\qquad (n-1)r_n=\sum_{i=1}^{n-1}b_i r_{n-i}\quad(n\ge2).
+\]
+小规模按 $n$ 递增，确定 $r_n$ 就给所有 $b_{jn}$ 加 $nr_n$，总时间 $O(N^2)$。
+
+\paragraph*{去根} 每棵树有唯一中心点或中心边。把顶点和边都看成可标记的位置，除中心外每个位置都能沿中心方向配到一对相邻的点和边，反过来选离中心较远者即可还原。因此点标记加边标记，减去点边关联标记，正好留下无标记树。切开边，无序对需单独处理两半相同的情形。
+\[
+ U=R+\frac{R^2+R(x^2)}2-R^2=R-\frac{R^2-R(x^2)}2 .
+\]
+\paragraph*{倍增} 使用 Poly Toolkit 的 \texttt{comb}、\texttt{poly}、\texttt{inv} 和 \texttt{exp}。已知 $R\bmod x^k$ 时，要算到 $x^{2k-1}$，$j\ge2$ 的 $R(x^j)$ 只用已知项。固定 $B=\sum_{j\ge2}R(x^j)/j$，令 $H=x\exp(R+B)$。对 $R-H=0$ 做一步牛顿迭代得 $R\gets R+(H-R)/(1-H)$。每轮枚举倍数和多项式运算共 $O(k\log k)$，总时间 $O(N\log N)$。
+
+\texttt{unlabelledTrees(N)} 返回两行 $r,u$，下标从 $0$ 到 $N$。从 $n=1$ 起，前几项为 $1,1,2,4,9,20,48$ 和 $1,1,1,2,3,6,11$。可用于 P5900 一类问题。若还要数无标号森林，按树的同构类取多重集，OGF 为 $\prod_{i\ge1}(1-yx^i)^{-u_i}$，$y$ 记录分量数。去根关系可查 \href{https://mathworld.wolfram.com/RootedTree.html}{Otter 公式}。

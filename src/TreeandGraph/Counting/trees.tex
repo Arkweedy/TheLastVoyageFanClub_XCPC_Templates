@@ -1,0 +1,43 @@
+在同一组点上换一条边就算新图吗？若点有标号，按边集计数。若允许任意重命名，按同构类计数。若输入已经给定图 $G$，只能从它的边中选择。下表按这三个问题定位。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+题目给什么 & 第一步 & 页码\\
+\midrule
+标号、度数或指定边 & Prüfer 序列，先缩必选森林再补边 & \pageref{gc:trees}\\
+孩子数、森林、根集 & 写根的子树集合，用拉格朗日反演 & \pageref{gc:lagrange}\\
+树的同构类 & 多重集的 Euler 变换，去根用 Otter 公式 & \pageref{gc:unlabelled}\\
+环长、环点数、映射 & 先选环，再给每个环点挂树 & \pageref{gc:cycles}\\
+连通块数、边数 & 标号集合取对数，边用第二个变量 & \pageref{gc:connected}\\
+二分图、点双、仙人掌 & 消去染色重数，或沿割点拆块 & \pageref{gc:blocks}\\
+DAG、强连通图、竞赛图 & 标记源点或源强连通分量 & \pageref{gc:digraphs}\\
+快速求前 $N$ 项 & 多项式求四类标号图 & \pageref{gc:labelled}\\
+无标号一般图 & 枚举置换的循环型，计算点对轨道 & \pageref{gc:orbits}\\
+给定图的树、森林 & 删去根集对应的行和列 & \pageref{gc:matrix_tree}\\
+最小生成树、指定边 & 等权边缩点，或对行列式求一次项 & \pageref{gc:mst}\\
+有向欧拉迹 & 固定终点，枚举最后离开的边 & \pageref{gc:euler}\\
+连通生成子图 & 枚举指定点所在块，或做集合对数 & \pageref{gc:components}\\
+染色与匹配 & 独立集划分、积和式 & \pageref{gc:permanent}\\
+不交路径、简单环 & 行列式、子集 DP、公共邻点 & \pageref{gc:paths}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+除特别声明，图为无自环、无重边的标号简单图，树的孩子无序。本节代码用 0 基下标，模 $P=998244353$，按需抄 Math 的 Poly Toolkit。输入权值化到 $[0,P)$。含阶乘除法时要求相关下标小于 $P$。
+
+\paragraph*{度数就是出现次数加一} $n\ge2$ 时，反复删最小编号叶子，记录邻点，最后剩一条边。每点除最后一条关联边外，每失去一条边就被记录一次。长度 $n-2$ 的任意序列能唯一解码，故
+\[
+ \sum_T\prod_{v=1}^n z_v^{d_T(v)-1}=(z_1+\cdots+z_n)^{n-2},\qquad
+ \#T(d_1,\ldots,d_n)=\frac{(n-2)!}{\prod_v(d_v-1)!}.
+\]
+要求 $d_v\ge1,\ \sum d_v=2n-2$。令所有 $z_v=1$ 得 Cayley 公式 $n^{n-2}$。根已指定时数量不变，根可任选时乘 $n$。单点树另计 $1$，其度为 $0$。
+
+\paragraph*{恰有 $\ell$ 个叶子} 叶子恰好不出现。选出这些点，其余 $n-\ell$ 个符号必须全部出现，答案为 $\binom n\ell(n-\ell)!\,S(n-2,n-\ell)$。若只要求指定 $\ell$ 个点为叶，答案为 $(n-\ell)^{n-2}$，允许额外叶子。这里 $S$ 是第二类斯特林数，$0^0=1$。
+
+\paragraph*{含指定边的树} 必选边构成环则无解。否则得到 $k$ 块，大小 $s_i$ 含孤点。块 $i,j$ 间一条边有 $s_i s_j$ 种端点选法。对缩点树套上式，答案为 $n^{k-2}\prod_i s_i$（$k=1$ 直接返回 $1$）。例如在 $K_5$ 中指定两条相邻边有 $3\cdot1\cdot1\cdot5=15$ 棵，指定两条不相邻边有 $20$ 棵。
+
+\paragraph*{部分度数给定} 指定集合 $A$ 内每点度数为 $d_i\ge1$，其余度数任意。先给指定符号安排位置，再用未指定符号填空。令 $r=n-2-\sum_{i\in A}(d_i-1)$，若 $r<0$ 无解，否则答案为
+\[
+ \frac{(n-2)!}{r!\prod_{i\in A}(d_i-1)!}(n-|A|)^r .
+\]
+若每个点各自允许一个度数集合 $D_i$，答案为 $(n-2)![x^{n-2}]\prod_i\sum_{d\in D_i,\ d\ge1}x^{d-1}/(d-1)!$。

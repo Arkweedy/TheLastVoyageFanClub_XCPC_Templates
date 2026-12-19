@@ -1,0 +1,41 @@
+\paragraph*{二分图的三种口径} 两侧点集给定，大小 $a,b$ 时总数为 $2^{ab}$。若只指定 $n$ 个标号点，先把黑白染色也算入方案，令 $H$ 为带合法二染色的图的 EGF，则
+\[
+ h_n=\sum_{i=0}^n\binom ni2^{i(n-i)},\qquad
+ H(x)=\sum_{n\ge0}h_n x^n/n!.
+\]
+每个非空连通二分图有恰好两种黑白染色，孤点也一样。有 $k$ 块就被算 $2^k$ 次。故先提取连通块再除以 $2$，得到
+\[
+ C_{\rm bip}=\tfrac12\log H,\qquad
+ G_{\rm bip}=\exp(C_{\rm bip}),\qquad
+ G_{{\rm bip},k}=C_{\rm bip}^k/k!.
+\]
+例如 $n=3$ 时 $h_3=26$，不带染色的二分图有 $7$ 张，只有三角形不合法。快速求 $h_n$ 时令 $q_i=2^{\binom i2},\ b_i=1/(i!q_i)$，则 $h_n/n!=q_n[b*b]_n$。指定边数仍可把 $2$ 换成 $1+y$ 再取系数。
+
+\paragraph*{点双连通块} 连通图的块包括桥对应的 $K_2$，孤点没有块。设允许的块 EGF 为 $B$，连通图 EGF 为 $C$，根可任选时 $R=xC'$。指定根，所有包含它的块无序。每块挖掉作为接口的根得到 $B'$，其余顶点各自挂一棵同类有根结构。因此
+\[
+ R=x\exp(B'(R)),\qquad
+ c_n=\frac{(n-1)!}{n}[t^{n-1}]\exp(nB'(t)).
+\]
+$B=x^2/2$ 时得到树。给每个块再乘 $y$ 就能按块数统计。给桥单独权 $z$，只需将 $x^2/2$ 换为 $zx^2/2$。原图不含桥时取 $z=0$，仍可有割点。
+
+\paragraph*{从连通图反求块} 已知全部连通图的 $C$，先求 $R=xC'$ 的复合逆 $Q$，即 $R(Q(t))=t$。上式代回得到 $B'(t)=\log(t/Q(t))$，积分常数为 $0$。若题意规定点双至少三个点，再扣掉 $x^2/2$。要得到 $B$ 到 $n$ 次，需要 $Q$ 到 $n$ 次，先除去 $Q$ 的首个 $t$ 再取对数。Poly Toolkit 中复合逆为 \texttt{compositon::compInv}，与乘法逆 \texttt{inv} 区分。
+
+\paragraph*{仙人掌} 每条边最多在一个简单环上，块恰为桥或长度至少 $3$ 的环。一个 $j$ 点无向环有 $(j-1)!/2$ 种标号方式。用 $y$ 标记环数，
+\[
+ B(t)=\frac{t^2}{2}+y\sum_{j\ge3}\frac{t^j}{2j},\qquad
+ B'(t)=t+\frac{yt^2}{2(1-t)} .
+\]
+故连通仙人掌恰有 $k$ 个环时边数为 $n-1+k$，方案数为
+\[
+ \frac{(n-1)!}{n}\frac{(n/2)^k}{k!}
+ [t^{n-1-2k}]\,e^{nt}(1-t)^{-k}.
+\]
+$k=0$ 回到树。限制环长时只保留 $B$ 中相应的环项。要求二分仙人掌就只留偶环。
+
+\paragraph*{桥与边双} 去掉所有桥后得到若干无桥连通块，缩块后是一棵树。设 $H$ 为无桥连通图 EGF（含单点），$J=xH'$。根块的每个点都可以额外挂若干条桥，每条桥的远端是一张有根连通图。故标记桥数的有根连通图 $R$ 满足
+\[
+ R(x,z)=J\bigl(x\exp(zR(x,z))\bigr).
+\]
+若已知 $R_1=R(x,1)$，设 $W=x\exp(R_1)$，则 $J=R_1(W^{\langle-1\rangle})$。将 $J$ 的第 $n$ 项除以 $n$ 即可去根。两种分解里，点双块间共享割点，而删桥得到的各块顶点集互不相交。
+
+相关推导可查 \href{https://web.mat.upc.edu/marc.noy/uploads/2013/05/enhandbook-419-458.pdf}{Noy 的 \emph{Graph Enumeration}} 与 \href{https://people.brandeis.edu/~gessel/homepage/papers/gdg-bpblocks.pdf}{Gainer-Dewar、Gessel 的二分图与块计数}。

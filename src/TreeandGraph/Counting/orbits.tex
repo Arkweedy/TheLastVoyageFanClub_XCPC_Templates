@@ -1,0 +1,12 @@
+无标号简单图按顶点置换取同构类。不同图的自同构群大小不同，直接将标号图数除以 $n!$ 会出错。Burnside 引理对每个置换的不动图数取平均。若每个无序点对有 $q$ 种状态（含无边），同一轨道内必须同色，不同轨道独立。
+
+\paragraph*{循环型} 枚举 $n$ 的整数分拆 $\lambda=(d_1,\ldots,d_s)$，长度 $j$ 的轮换出现 $m_j$ 次。轮换内旋转、等长轮换交换都不改变置换，因此同型置换数为 $n!/z_\lambda$，其中 $z_\lambda=\prod_j j^{m_j}m_j!$。
+\[
+ h(\lambda)=\sum_i\lfloor d_i/2\rfloor+\sum_{i<j}\gcd(d_i,d_j),\qquad
+ u_n(q)=\sum_{\lambda\vdash n}q^{h(\lambda)}/z_\lambda.
+\]
+同一轮换内按环上最短距离分轨道。两个轮换间同时向前一步，回到原点对需要 $\operatorname{lcm}(a,b)$ 步，故有 $ab/\operatorname{lcm}(a,b)$ 个轨道。$n=3$ 时三种循环型贡献 $8/6+4/2+2/3=4$ 张简单图。
+
+\paragraph*{恰有 $m$ 条边} 将 $2^h$ 换成 $[y^m]\prod_O(1+y^{|O|})$，按轨道做背包。长度 $d$ 的轮换内部，距离小于 $d/2$ 的轨道长度为 $d$，偶数时对径轨道长度为 $d/2$。若计算无自环有向图，轮换内有 $d-1$ 个有序差，跨轮换轨道数翻倍。再给点独立染 $c$ 色则乘 $c^s$。
+
+\paragraph*{取连通部分} 令 $U(x)=\sum_{n\ge0}u_n(2)x^n$，连通同构类个数为 $a_n$。按连通块多重集分解，$U=\prod_{d\ge1}(1-x^d)^{-a_d}$。设 $b_n=[x^n]xU'/U$，则 $na_n=\sum_{d\mid n}\mu(n/d)b_d$。
