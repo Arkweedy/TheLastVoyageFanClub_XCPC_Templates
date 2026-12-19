@@ -1,0 +1,45 @@
+\paragraph*{先选还是后选} 在 $n$ 个元素中选 $k$ 个，再从中标记 $r$ 个。先把标记选出来，剩下的 $k-r$ 个就只能从 $n-r$ 个普通元素中选。这会把一个含 $k$ 的上标消掉。
+\[
+ \binom nk\binom kr=\binom nr\binom{n-r}{k-r},\qquad
+ \binom nk\binom{n-k}r=\binom nr\binom{n-r}k
+ =\binom n{k+r}\binom{k+r}r .
+\]
+同时标记 $r$ 个已选元素和 $s$ 个未选元素。对已选元素记权 $x$，有
+\[
+ \sum_{k=0}^n\binom nk\binom kr\binom{n-k}s x^k
+ =\binom nr\binom{n-r}s x^r(1+x)^{n-r-s}\quad(r+s\le n).
+\]
+例如 $x=1$，未标记元素各有选与不选两种状态，故 $\sum_k\binom nk\binom kr=2^{n-r}\binom nr$。若 $r+s>n$，整和为零。
+
+\paragraph*{常用移项} 从 $(1+x)^n=(1+x)(1+x)^{n-1}$ 取系数得 Pascal 递推。要消掉 $k$ 或 $n-k$，优先用无除法形式。
+\[
+\begin{aligned}
+ \binom nk&=\binom n{n-k}=\binom{n-1}k+\binom{n-1}{k-1},\\
+ k\binom nk&=n\binom{n-1}{k-1},&
+ (n-k)\binom nk&=n\binom{n-1}k,\\
+ (k+1)\binom n{k+1}&=(n-k)\binom nk,&
+ k^{\underline r}\binom nk&=n^{\underline r}\binom{n-r}{k-r}.
+\end{aligned}
+\]
+前两行移至 $n-1$ 时要求 $n\ge1$，最后一式取 $r\le n$。沿一行递推只需初值 $\binom n0=1$，但 $k+1$ 不可逆时不能直接除。若上标和下标同时增长，可用 $(k+1)\binom{n+1}{k+1}=(n+1)\binom nk$。
+
+\paragraph*{多类元素} 设 $k_1+\cdots+k_s=n$。把 $n$ 个有标号元素分给 $s$ 个有名组，或者把 $s$ 条内部顺序固定的序列交错合并，均有
+\[
+ [x_1^{k_1}\cdots x_s^{k_s}](x_1+\cdots+x_s)^n
+ =\frac{n!}{\prod_i k_i!}=\prod_{i=1}^s\binom{k_1+\cdots+k_i}{k_i}.
+\]
+若第 $i$ 类选 $j$ 个后有 $a_{i,j}$ 种内部方案，总数为
+$n![z^n]\prod_i\left(\sum_j a_{i,j}z^j/j!\right)$。若只是把总大小拆成各类大小，不分配标号，则去掉所有阶乘，改用普通生成函数。
+
+\paragraph*{树上合并顺序} 以武汉站 K 的子树合并为例。若每点必须先于全部后代，设子树大小为 $s_u$、合法排列数为 $f_u$。根固定在第一位，孩子的合法序列可以交错，
+\[
+ f_u=(s_u-1)!\prod_{v\text{ 为 }u\text{ 的孩子}}\frac{f_v}{s_v!},
+ \qquad f_{\rm root}=\frac{n!}{\prod_u s_u}.
+\]
+合并前已有 $a$ 个位置，新子树占 $b$ 个，乘 $\binom{a+b}b$ 即可。若整棵树的先后约束都反向，逆序是一一对应。多棵互不干涉的树，在最外层再做一次交错合并。
+
+\paragraph*{选位与空隙} 从一行 $n$ 个位置选 $k\ge1$ 个，相邻入选位置之间至少空 $d$ 格。第 $i$ 个位置左移 $(i-1)d$ 后得到无约束选择，答案为 $\binom{n-d(k-1)}k$。若改成有编号的环，要求每段循环间隙都至少空 $d$ 格，固定一个入选点为起点，在 $k$ 段空隙中分配剩余空位，答案为
+\[
+ \frac nk\binom{n-dk-1}{k-1}\quad(n\ge(d+1)k).
+\]
+其中 $n$ 是起点选法，每个方案被标记了 $k$ 次。$k=0$ 单独取 $1$。

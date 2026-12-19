@@ -1,0 +1,46 @@
+\paragraph*{固定上标，拆分下标} 从两堆大小为 $a,b$ 的元素中共选 $m$ 个。第一堆选了 $k$ 个，第二堆必须选 $m-k$ 个。按 $k$ 分类，或者把每堆的选法写成多项式后取 $[z^m]$，都得到
+\[
+ \boxed{\displaystyle \sum_k\binom ak\binom b{m-k}
+ =[z^m](1+z)^a(1+z)^b=\binom{a+b}m.}
+\]
+普通组合数的有效区间是 $\max(0,m-b)\le k\le\min(a,m)$。广义上标也成立，此时对 $0\le k\le m$ 求和。多堆情形 $\sum_{\sum k_i=m}\prod_i\binom{a_i}{k_i}=\binom{\sum a_i}m$。
+
+\paragraph*{同向下标时先翻一个} 当第二个下标也是 $k$ 加常数，利用对称性 $\binom b{k+d}=\binom b{b-d-k}$，使两个下标的和固定。也可用 Laurent 多项式直接取指数之差。
+\[
+ \sum_{k\in\mathbb Z}\binom ak\binom b{k+d}
+ =[z^d](1+z^{-1})^a(1+z)^b
+ =\binom{a+b}{a+d}=\binom{a+b}{b-d}.
+\]
+故 $\sum_k\binom nk^2=\binom{2n}n$，$\sum_k\binom nk\binom n{k+1}=\binom{2n}{n-1}$。若原题明确截断求和区间，要扣掉被补入的非零项。
+
+\paragraph*{权值先吸收} 将 $k$ 换成 $\binom k1$，或把高次幂转成下降幂，先确定被标记的元素。若 $r\le a,s\le b$，则
+\[
+ \sum_k\binom kr\binom{m-k}s\binom ak\binom b{m-k}
+ =\binom ar\binom bs\binom{a+b-r-s}{m-r-s}.
+\]
+例如 $\sum_k k\binom nk^2=n\binom{2n-1}{n-1}$。将 $k^2=2\binom k2+\binom k1$ 代入，得到
+$\sum_k k^2\binom nk^2=n(n-1)\binom{2n-2}{n-2}+n\binom{2n-1}{n-1}$（$n\ge2$）。
+
+\paragraph*{带参数和交错符号} 任意权 $u^kv^{m-k}$ 对应 $[z^m](1+uz)^a(1+vz)^b$。取 $u=-1,v=1$，在 $a\le b$ 时先合并成 $(1-z^2)^a(1+z)^{b-a}$。
+\[
+ \sum_k(-1)^k\binom ak\binom b{m-k}
+ =\sum_j(-1)^j\binom aj\binom{b-a}{m-2j}.
+\]
+特别地 $a=b$ 时，奇数 $m$ 为零，$m=2h$ 时为 $(-1)^h\binom ah$。令 $m=a$ 即得交错平方和。若是 $a>b$，交换两堆再补因子 $(-1)^m$。
+
+\paragraph*{负上标与混合卷积} 对 $a,b\ge1$，把两堆变为可重集合，取 $(1-z)^{-a-b}$ 的系数。若第一堆改为至多选一次且带负号，则取 $(1-z)^a(1-z)^{-b}$ 的系数。
+\[
+\begin{aligned}
+ \sum_{k=0}^m\binom{a+k-1}k\binom{b+m-k-1}{m-k}&=\binom{a+b+m-1}m,\\
+ \sum_{k=0}^m(-1)^k\binom ak\binom{b+m-k-1}{m-k}&=(-1)^m\binom{a-b}m .
+\end{aligned}
+\]
+后一式右边按广义二项式解释。若 $b>a$，也可写成普通组合数 $\binom{b-a+m-1}m$。
+
+\paragraph*{不放回抽样} 从 $N=a+b$ 个元素中等概率抽取 $m$ 个，第一类的个数记为 $X$。把带权卷积除以 $\binom Nm$ 就是超几何分布的矩。$N\ge2$ 时
+\[
+ \mathbb E\binom Xr=\binom ar\frac{\binom mr}{\binom Nr}\ (0\le r\le N),\qquad
+ \mathbb E X=\frac{ma}N,\qquad
+ \operatorname{Var}X=m\frac aN\frac bN\frac{N-m}{N-1}.
+\]
+独立有放回时没有最后的有限总体修正因子。

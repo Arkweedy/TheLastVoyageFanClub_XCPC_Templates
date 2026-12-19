@@ -1,0 +1,43 @@
+\paragraph*{沿一列求和} 固定下标 $r$。Pascal 递推写成 $\binom kr=\binom{k+1}{r+1}-\binom k{r+1}$，中间项相消。等价地，把列生成函数 $z^r/(1-z)^{r+1}$ 再乘 $1/(1-z)$。
+\[
+ \sum_{k=L}^N\binom kr=\binom{N+1}{r+1}-\binom L{r+1},\qquad
+ \sum_{k=0}^N\binom{r+k}k=\binom{N+r+1}N .
+\]
+在 $0,\ldots,N$ 中选 $r+1$ 个数，最大值为 $k$ 时有 $\binom kr$ 种。若要求最小值或第 $j$ 小的值，也可以先钉住该元素，左右两侧再分别选。
+
+\paragraph*{一列与另一列卷积} 在 $0,\ldots,n$ 中选 $a+b+1$ 个数，把第 $a+1$ 小的数记为 $k$。左边有 $k$ 个数，右边有 $n-k$ 个，恰好解释了上标为何比 $n$ 多 $1$。
+\[
+ \boxed{\displaystyle\sum_{k=0}^n\binom ka\binom{n-k}b
+ =[z^n]\frac{z^a}{(1-z)^{a+1}}\frac{z^b}{(1-z)^{b+1}}
+ =\binom{n+1}{a+b+1}.}
+\]
+推广到 $s$ 列，$\sum_{k_1+\cdots+k_s=n}\prod_i\binom{k_i}{a_i}=\binom{n+s-1}{\sum_i a_i+s-1}$。若有一个变量按 $d$ 倍计入总和，就把该列的 $z$ 换成 $z^d$。
+
+\paragraph*{移动起点要补边界} 令 $j=s+k$，完整卷积从 $j=0$ 开始。对 $r,s,a,b\ge0$，
+\[
+ \sum_{k=0}^{r}\binom{r-k}a\binom{s+k}b
+ =\binom{r+s+1}{a+b+1}
+ -\sum_{j=0}^{s-1}\binom{r+s-j}a\binom jb .
+\]
+$s\le b$ 时补入的项自动为零。若 $r=2,s=2,a=b=1$，原和为 $7$，完整卷积为 $10$，必须减去 $j=1$ 的贡献 $3$。
+
+\paragraph*{重复前缀和} 设 $A(z)=\sum_{k\ge0}a_kz^k$。含当前位置的前缀和重复 $t\ge1$ 次，每个 $a_k$ 到达 $n$ 的方式数等于把 $n-k$ 分成 $t$ 个非负整数的方案数。
+\[
+ [z^n]\frac{A(z)}{(1-z)^t}=\sum_{k=0}^n\binom{n-k+t-1}{t-1}a_k,\quad
+ [z^n](1-z)^t A(z)=\sum_{j=0}^{\min(t,n)}(-1)^j\binom tj a_{n-j}.
+\]
+每次只累加严格更早的位置，则第一式的分子再乘 $z^t$。因此转移核 $\binom{n-k-1}{t-1}$ 等于做 $t$ 次严格前缀和。
+
+\paragraph*{斜着读杨辉三角} 长度为 $1,2$ 的砖铺满长度 $n$，使用 $k$ 块长砖后共 $n-k$ 块。有
+\[
+ \sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}k y^k
+ =[z^n]\frac1{1-z-yz^2}.
+\]
+$y=1$ 得 $F_{n+1}$（$F_0=0,F_1=1$）。长砖长度换成 $d\ge2$，则组合数变为 $\binom{n-(d-1)k}k$，分母变为 $1-z-yz^d$。
+
+\paragraph*{归纳一层前缀} 若 $d_k=\sum_{i=0}^k a_i$，则交换求和次序得到
+\[
+ \sum_{k=0}^n\binom kr d_k
+ =\binom{n+1}{r+1}d_n-\sum_{i=0}^n\binom i{r+1}a_i .
+\]
+等价地，若 $A_k=\sum_{j=0}^k u_j$，则 $\sum_{k=0}^n u_k v_k=A_nv_n+\sum_{k=0}^{n-1}A_k(v_k-v_{k+1})$。当 $u$ 容易求前缀、$v$ 的相邻差会降次时适合这样拆。

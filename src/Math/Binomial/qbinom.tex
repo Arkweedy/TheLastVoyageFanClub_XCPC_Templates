@@ -1,0 +1,44 @@
+\begingroup
+\newcommand{\qchoose}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\paragraph*{同时记录选了几个、总和多少} 在 $\{0,\ldots,n-1\}$ 中选 $k$ 个不同的数，令 $y$ 记录个数，$q$ 记录总和。每个数选或不选，得到有限 $q$ 二项式定理
+\[
+ \prod_{i=0}^{n-1}(1+yq^i)=
+ \sum_{k=0}^n y^k q^{\binom k2}\qchoose nk,\qquad
+ \qchoose nk=\prod_{i=1}^k\frac{1-q^{n-k+i}}{1-q^i}.
+\]
+这里 $\qchoose nk$ 为高斯二项式，是关于 $q$ 的多项式，$q=1$ 时取值 $\binom nk$。若模意义下某个 $1-q^i$ 不可逆，直接用递推式，不能逐项除法。
+
+\paragraph*{为什么要平移} 把选出的数写成 $0\le a_1<\cdots<a_k<n$，令 $b_i=a_i-(i-1)$，则 $0\le b_1\le\cdots\le b_k\le n-k$。去掉的最小总和正是 $\binom k2$。因此
+\[
+ \#\{\text{从 }1,\ldots,n\text{ 中选 }k\text{ 个不同数，和为 }s\}
+ =[q^{s-k(k+1)/2}]\qchoose nk .
+\]
+例如从 $1,\ldots,5$ 选两个，和为 $6$，对应 $[q^3]\qchoose52=2$，即 $\{1,5\}$ 和 $\{2,4\}$。负指数或超过 $k(n-k)$ 的系数为零。
+
+\paragraph*{递推与对称} 按最大元素是否入选，或按最小元素是否入选，有
+\[
+ \qchoose nk=\qchoose{n-1}k+q^{n-k}\qchoose{n-1}{k-1}
+ =\qchoose{n-1}{k-1}+q^k\qchoose{n-1}k .
+\]
+初值 $\qchoose00=1$，越界为零。将 $b_i$ 画成 $k\times(n-k)$ 矩形内的分拆图，转置给出 $\qchoose nk=\qchoose n{n-k}$，取补再旋转给出第 $d$ 次与第 $k(n-k)-d$ 次系数相同。同一个多项式也按逆序对数统计长 $n$ 且恰有 $k$ 个 $1$ 的二进制串。
+
+\paragraph*{把两段拼起来} 将最初的乘积分为前 $a$ 项和后 $b$ 项，从前段选 $i$ 个，后段选 $k-i$ 个。后段每个数都增加 $a$，再减去总平移量，得到
+\[
+ \qchoose{a+b}k=\sum_i q^{(a-i)(k-i)}\qchoose ai\qchoose b{k-i}.
+\]
+求和只取 $0\le i\le a$ 且 $0\le k-i\le b$ 的项。取 $q=1$ 回到范德蒙德卷积。
+
+\paragraph*{元素可重复} 每个值可以选任意次时，改为几何级数。对 $m\ge1$，
+\[
+ [y^k]\prod_{i=0}^{m-1}\frac1{1-yq^i}=\qchoose{m+k-1}k,\qquad
+ \sum_{s\ge0}p_{\le k}(s)q^s=\prod_{i=1}^k\frac1{1-q^i}.
+\]
+$p_{\le k}$ 计至多 $k$ 个正整数的无序分拆，等价于最大部件至多 $k$。若恰有 $k$ 个正部件，先每个减一，乘 $q^k$。若这 $k$ 个正部件还要互异，先减去阶梯 $1,2,\ldots,k$，乘 $q^{k(k+1)/2}$。参见 \href{https://dlmf.nist.gov/26.9}{DLMF 26.9}。
+\endgroup
+
+\paragraph*{排列的逆序数} 从长 $n-1$ 的排列插入最大元素，可增加 $0,\ldots,n-1$ 个逆序对，故逆序数为 $s$ 的排列数为
+\[
+ [q^s]\prod_{i=1}^n(1+q+\cdots+q^{i-1})
+ =[q^s]\frac{\prod_{i=1}^n(1-q^i)}{(1-q)^n}.
+\]
+要连续求 $0$ 到 $s$ 项，可逐层用滑动窗口维护相邻 $i$ 项之和，时间 $O(ns)$。若 $s$ 很小，分子中 $i>s$ 的因子都可略去。

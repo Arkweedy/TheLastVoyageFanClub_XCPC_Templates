@@ -1,0 +1,36 @@
+\paragraph*{先确定对象是否有序} $t\ge1$ 个有编号位置，令 $a_1+\cdots+a_t=m$。每个位置的可选值写成单独的生成函数，再相乘。下表中的组合数若上标小于下标，则普通计数为零。
+\[
+ \begin{array}{c|c|c}
+ \text{约束} & \text{普通生成函数} & [z^m]\\ \hline
+ a_i\ge0 &(1-z)^{-t}&\binom{m+t-1}{t-1}\\
+ a_i\ge1 &z^t(1-z)^{-t}&\binom{m-1}{t-1}\\
+ a_i\ge L_i &z^{\sum L_i}(1-z)^{-t}&\binom{m-\sum L_i+t-1}{t-1}\\
+ a_i\ge0,\ \sum a_i\le m &(1-z)^{-t-1}&\binom{m+t}t
+ \end{array}
+\]
+最后一行多补一个松弛变量。恰有 $r>0$ 个非零位置时，先选位置再填正数，得 $\binom tr\binom{m-1}{r-1}$。$r=0$ 时仅 $m=0$ 有一种。若改成非降序列 $1\le a_1\le\cdots\le a_t\le n$ 且不限制和，令 $b_i=a_i+i-1$，答案为 $\binom{n+t-1}t$。
+
+\paragraph*{每项属于 $[1,n]$} 先各减 $1$，分子 $(1-z^n)^t$ 容斥越界项，分母表示非负整数。对 $t\le m\le nt$，
+\[
+ [z^m](z+\cdots+z^n)^t=
+ \sum_{j=0}^{\lfloor(m-t)/n\rfloor}(-1)^j\binom tj\binom{m-jn-1}{t-1}.
+\]
+符号随越界项数 $j$ 交替。例 $n=3,t=3,m=6$ 得 $\binom52-3\binom22=7$。每项同时替换为 $n+1-a_i$，可用 $t(n+1)-m$ 代替 $m$ 来缩短求和。
+
+\paragraph*{不同权值与上限} 若 $0\le a_i\le d_i$，权值 $c_i>0$，先预处理无限背包 $p_m=[z^m]\prod_i(1-z^{c_i})^{-1}$。分子每项只能取一次，故
+\[
+ [z^m]\prod_{i=1}^t\frac{1-z^{c_i(d_i+1)}}{1-z^{c_i}}
+ =\sum_{S\subseteq[t]}(-1)^{|S|}p_{m-\sum_{i\in S}c_i(d_i+1)}.
+\]
+负下标取零。P1450 的四种硬币每次查询只枚举 $16$ 个子集。若有下界，先从目标减去下界贡献，再把上限改为上下界之差。
+
+\paragraph*{不限长度的正整数序列} 每项生成函数为 $A(z)$，允许空序列用 $1/(1-A)$，非空用 $A/(1-A)$，要求 $A(0)=0$。取 $A=z/(1-z)$，$m\ge1$ 时有 $2^{m-1}$ 种。CF900D 中若总和为 $y$、最大公约数恰为 $x$，先判 $x\mid y$，再令 $N=y/x$，答案为 $\sum_{d\mid N}\mu(d)2^{N/d-1}$。
+
+\paragraph*{不限长度但每项至多 $n$} 令 $A=z+\cdots+z^n$，则 $1/(1-A)=(1-z)/(1-2z+z^{n+1})$。把 $z^{n+1}$ 当作扰动，按几何级数展开分母的倒数，得到
+\[
+ b_m=\sum_{j=0}^{\lfloor m/(n+1)\rfloor}(-1)^j2^{m-j(n+1)}\binom{m-jn}j,\quad
+ a_m=b_m-b_{m-1},\qquad b_{-1}=0 .
+\]
+整段可用 $a_m=2a_{m-1}-a_{m-n-1}$（$m>n$），其中 $a_0=1$，$1\le m\le n$ 时 $a_m=2^{m-1}$。只求极大下标可对该有理式用 Bostan--Mori。
+
+\paragraph*{按长度求矩} 若 $A(0)=0$，给每项乘标记 $y$ 得 $F(z,y)=1/(1-yA(z))$。所有和为 $m$ 的序列的长度总和是 $[z^m]A/(1-A)^2$。对任意正整数序列，长度恰为 $k$ 有 $\binom{m-1}{k-1}$ 种，长度总和为 $(m+1)2^{m-2}$，因此均匀随机一个拆法的平均长度为 $(m+1)/2$（$m\ge1$）。

@@ -1,0 +1,42 @@
+\paragraph*{下三角变换} 给每个未选位置权 $t$。令 $a,b$ 的普通生成函数为 $A,B$，指数生成函数为 $\widehat A,\widehat B$。
+\[
+ b_n=\sum_{k=0}^n\binom nk t^{n-k}a_k,\qquad
+ B(z)=\frac1{1-tz}A\!\left(\frac z{1-tz}\right),\qquad
+ \widehat B(z)=e^{tz}\widehat A(z).
+\]
+第一式中固定 $k$ 后，列生成函数为 $z^k/(1-tz)^{k+1}$。第二种写法更适合求逆，两次变换只需将参数相加。取 $-t$ 即可还原 $a$。特别地，
+\[
+ b_n=\sum_{k=0}^n\binom nk a_k
+ \quad\Longleftrightarrow\quad
+ a_n=\sum_{k=0}^n(-1)^{n-k}\binom nk b_k .
+\]
+若定义 $b_n=\sum_k(-1)^k\binom nk a_k$，则再按原式变换一次就是 $a_n$。例如 $a_k=c^k$ 时，前一种变换得 $(1+c)^n$，后一种得 $(1-c)^n$。
+
+\paragraph*{上三角变换} 当 $k$ 固定而求和的上标 $i$ 在变，先明确截断上限 $N$。设 $A(z)=\sum_{i=0}^N a_i z^i$，则
+\[
+ b_k=\sum_{i=k}^N\binom ik t^{i-k}a_i=[z^k]A(z+t),\qquad
+ a_k=\sum_{i=k}^N\binom ik(-t)^{i-k}b_i.
+\]
+若 $a_i$ 计恰有 $i$ 个性质的方案，则 $t=1$ 时的 $b_k$ 是在所有方案中挑 $k$ 个已满足性质打标记的总数。它会对同一方案重复计数，重数恰为 $\binom ik$。
+
+\paragraph*{从求和式读卷积下标} 假设 $0\le i\le N<P$，模素数 $P$。令 $H_j=t^j/j!$，系数数组长度均为 $N+1$，$\ast$ 表示普通卷积。只翻转指定长度的数组，保留首尾所有零。
+\[
+ \begin{array}{c|c|c}
+ \text{目标}&\text{输入数组}&\text{读出位置}\\ \hline
+ \sum_{k\le n}\binom nk t^{n-k}a_k & U_k=a_k/k! & n!\,(U\ast H)_n\\[2pt]
+ \sum_{i\ge k}\binom ik t^{i-k}a_i & V_{N-i}=i!a_i & (V\ast H)_{N-k}/k!
+ \end{array}
+\]
+上三角中 $V_{N-i}$ 和 $H_{i-k}$ 相乘，两个下标相加为 $N-k$。若改成翻转 $H$，读出位置就变成 $N+k$。两种方向选一种即可。预处理阶乘、逆阶乘后各用一次卷积，复杂度 $O(N\log N)$。
+
+\paragraph*{Poly Toolkit} 上三角可直接用 \texttt{taylorShift(a,t)}，$a$ 是低次在前的系数数组，$t$ 化到 $[0,P)$。也可令 $W_i=i!a_i$，用 \texttt{W.mulT(H)} 的第 $k$ 项再乘 \texttt{comb.invfac(k)}。工具库的 \texttt{rev()} 会先丢弃高位零，定长翻转宜用 \texttt{reverse}。逆变换用 $P-1$ 表示 $-1$，同时注意卷积补齐长度。
+
+\paragraph*{长度三的例子} $A(z)=2+3z+5z^2$。上三角 $t=1$ 得 $A(z+1)=10+13z+5z^2$。下三角同样取 $t=1$，前三项却是 $2,5,13$。看清题目给的是第 $n$ 行还是第 $k$ 列，才能确定应该翻哪一个数组。
+
+\paragraph*{一整批函数值同时做加权} 若 $c_n=\sum_{k=0}^n\binom nk a_k b_{n-k}$，则 $\widehat C=\widehat A\widehat B$。例如
+\[
+ c_0=1,\qquad c_n=\sum_{k=1}^n\binom nk w_k c_{n-k}
+ \quad\Longrightarrow\quad
+ \widehat C(z)=\frac1{1-\sum_{k\ge1}w_k z^k/k!}.
+\]
+这计把有标号元素拆成一串非空块，大小为 $k$ 的块有权 $w_k$。若块之间无序，改用 $\exp(\sum_{k\ge1} w_k z^k/k!)$。全取 $w_k=1$ 时分别得到有序 Bell 数和普通 Bell 数。

@@ -1,0 +1,41 @@
+\paragraph*{已知递归方程，只要一个系数} 若 $T=z\Phi(T)$，$\Phi(0)\ne0$，则 $T(0)=0$，对 $n\ge1$ 有
+\[
+ [z^n]H(T)=\frac1n[t^{n-1}]H'(t)\Phi(t)^n,\qquad
+ [z^n]T^k=\frac kn[t^{n-k}]\Phi(t)^n .
+\]
+常数项单取 $H(0)$。若原方程的常数项为 $1$，通常先减掉 $1$。遇到额外标记 $u$ 时，反演只对 $z$ 做，最后再提取 $[u^k]$。
+
+\paragraph*{Fuss--Catalan} 令 $C=1+zC^p$，$p\ge1$。一棵树可以是叶子，也可以是一个内部结点带 $p$ 棵有序子树。按内部结点计数，$r$ 棵有序树的生成函数为 $C^r$。令 $T=C-1$，则 $\Phi(t)=(1+t)^p$。对 $r\ge1$，
+\[
+ F_{p,r}(n)=[z^n]C^r
+ =\frac rn\binom{pn+r-1}{n-1}=\frac r{pn+r}\binom{pn+r}n\quad(n\ge1).
+\]
+$F_{p,r}(0)=1$，$F_{p,0}(n)=[n=0]$。$r=1$ 时为 $\binom{pn}n/((p-1)n+1)$。若 $p=2$，则 $[z^n]C^r$ 也计恰有 $r-1$ 个未匹配左括号且有 $n$ 个右括号的合法前缀，按这些未匹配括号分成 $r$ 段完整括号串。
+
+\paragraph*{上标也随下标走} 观察 $B_r(z)=\sum_{n\ge0}\binom{pn+r}n z^n$。对 $r>0$，由 $F_{p,r}$ 的系数直接还原出 $B_r=C^r+(p/r)z(C^r)'$。对 $C=1+zC^p$ 求导并整理，有
+\[
+ B_r(z)=\frac{C^{r+1}}{p-(p-1)C}\quad(r\ge0).
+\]
+$r=0$ 可由关于 $r$ 的逐项多项式恒等式延拓。例 $p=2,r=0$ 得 $C/(2-C)=1/\sqrt{1-4z}$。一个因子恰有 $r/(pk+r)$ 时可直接合并 $C$ 的幂，由 $C^r C^s=C^{r+s}$ 和 $C^r B_s=B_{r+s}$ 得
+\[
+ \sum_{k=0}^n F_{p,r}(k)F_{p,s}(n-k)=F_{p,r+s}(n),\qquad
+ \sum_{k=0}^n F_{p,r}(k)\binom{p(n-k)+s}{n-k}=\binom{pn+r+s}n.
+\]
+这是 Rothe--Hagen 型卷积。$p=1$ 即回到负二项式卷积。
+
+\paragraph*{Narayana 数，按峰数细分} 记 $D(z,u)$ 计合法括号串，$z$ 计对数，$u$ 计相邻的空括号对。分解为 $(A)B$，只有 $A$ 为空时才新增一个峰，故
+\[
+ D=1+z(u+D-1)D,\qquad T=D-1=z(u+T)(1+T).
+\]
+由反演，$n\ge1,1\le k\le n$ 时
+\[
+ [z^nu^k]D=\frac1n[t^{n-1}u^k](u+t)^n(1+t)^n
+ =\frac1n\binom nk\binom n{k-1}.
+\]
+对 $k$ 求和用错位范德蒙德得到 $C_n$。系数关于 $k\leftrightarrow n+1-k$ 对称。更多变形见 \href{https://people.brandeis.edu/~gessel/homepage/papers/Lagrange.pdf}{Gessel 的 \emph{Lagrange Inversion}}。
+
+\paragraph*{树的指数型反演} 若 $T=ze^T$，$H(t)=e^{at}$，则 $n![z^n]e^{aT}=a(n+a)^{n-1}$（$n\ge1$）。记 $L_0(a)=1$，$L_n(a)=a(n+a)^{n-1}$，由 $e^{aT}e^{bT}=e^{(a+b)T}$ 得
+\[
+ \sum_{k=0}^n\binom nk L_k(a)L_{n-k}(b)=L_n(a+b).
+\]
+与上面的普通卷积相比，指数生成函数的乘积多了分配标号的 $\binom nk$。

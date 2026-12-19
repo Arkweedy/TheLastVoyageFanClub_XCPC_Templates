@@ -18,7 +18,7 @@
 &\left\langle \binom{n}{0}, \binom{n}{1}, \binom{n}{2}, \ldots, \binom{n}{n} \right\rangle \hspace{2cm} \sum_{k=0}^{n} \binom{n}{k} x^k \hspace{2cm} (1+x)^n \\
 &\left\langle 1, n, \binom{n+1}{2}, \binom{n+2}{3}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \binom{n+k-1}{k} x^k \hspace{2cm} \frac{1}{(1-x)^n} \\
 &\left\langle \binom{0}{n}, \binom{1}{n}, \binom{2}{n}, \binom{3}{n}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \binom{k}{n} x^k \hspace{2cm} \frac{x^n}{(1-x)^{n+1}} \\
-&\left\langle \binom{\alpha}{0}, \binom{\alpha}{1}, \binom{\alpha}{2}, \binom{\alpha}{3}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \binom{\alpha}{k} x^k \hspace{2cm} \frac{1}{(1+x)^\alpha} \\
+&\left\langle \binom{\alpha}{0}, \binom{\alpha}{1}, \binom{\alpha}{2}, \binom{\alpha}{3}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \binom{\alpha}{k} x^k \hspace{2cm} (1+x)^\alpha \\
 &\left\langle 0, 1, -\frac{1}{2}, \frac{1}{3}, -\frac{1}{4}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \frac{(-1)^{k+1}}{k} x^k \hspace{2cm} \ln(1+x) \\
 &\left\langle 0, 1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \frac{1}{k} x^k \hspace{2cm} \ln \frac{1}{1-x} \\
 &\left\langle 1, 1, \frac{1}{2}, \frac{1}{6}, \frac{1}{24}, \ldots \right\rangle \hspace{2cm} \sum_{k=0}^{+\infty} \frac{1}{k!} x^k \hspace{2cm} e^x \\
@@ -95,9 +95,14 @@ $J_k(n)$ is the number of $k$-tuples of positive integers all less than or equal
 \right.
 \]
 
+\TemplateClearPage
 \subsubsection{组合数}
-\begin{scriptsize}
-\begin{tabular}{|P{0.2cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|P{0.3cm}|}
+常见变形与生成函数见第 \pageref{bc:guide} 页，范德蒙德卷积见第 \pageref{bc:vandermonde} 页。
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|*{12}{c|}}
     \hline
     C & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
     \hline
@@ -124,11 +129,11 @@ $J_k(n)$ is the number of $k$-tuples of positive integers all less than or equal
     10 & \cellcolor{black!20}1 & \cellcolor{black!0}10 & \cellcolor{black!20}45 & \cellcolor{black!0}120 & \cellcolor{black!0}210 & \cellcolor{black!0}252 & \cellcolor{black!0}210 & \cellcolor{black!0}120 & \cellcolor{black!20}45 & \cellcolor{black!0}10 & \cellcolor{black!20}1\\
     \hline
 \end{tabular}
-\end{scriptsize}
-\[ \binom{n}{k} \equiv [n\& k=k] \pmod 2 \]
+\end{center}
+\[ \binom{n}{k} \equiv [(n\mathbin{\&} k)=k] \pmod 2 \]
 \[ \sum_{k=0}^n \binom{k}{m} = \binom{n+1}{m+1} \]
 \[ \sqrt{1+z} = 1 + \sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k\cdot 2^{2k-1}}\binom{2k-2}{k-1}z^k \]
-\[ \sum_{k=0}^{r}\binom{r-k}{m}\binom{s+k}{n} = \binom{r+s+1}{m+n+1} \]
+\[ \sum_{k=0}^{r}\binom{r-k}{m}\binom{s+k}{n} = \binom{r+s+1}{m+n+1}\quad (0\le s\le n) \]
 \[ C_{n, m} = \binom{n+m}{m} - \binom{n+m}{m-1}, n \geq m \]
 \[ \binom{n}{k} = (-1)^k\binom{k-n-1}{k},\ \ \sum_{k \leq n}\binom{r+k}{k} = \binom{r+n+1}{n} \]
 \[ \binom{n_1+\cdots+n_p}{m}=\sum_{k_1+\cdots+k_p=m}\binom{n_1}{k_1}\cdots\binom{n_p}{k_p}\]
@@ -173,9 +178,9 @@ $$\frac {L_n + F_n \sqrt 5} 2 = \left( \frac {1 + \sqrt 5} 2 \right) ^ n$$
 \subsubsection{Catalan Numbers 1, 1, 2, 5, 14, 42, 132, 429, 1430\dots}
 \[c_{0}=1,c_n=\sum_{i=0}^{n-1}c_ic_{n-1-i}=c_{n-1}\frac{4n-2}{n+1}=\frac{\binom{2n}{n}}{n+1}=\binom{2n}{n}-\binom{2n}{n-1}\]
 \[ c(x)=\frac{1-\sqrt{1-4x}}{2x}\]
-Usage: $n$对括号序列; $n$个点满二叉树; $n\times n$的方格左下到右上不过对角线方案数; 凸$n+2$边形三角形分割数; $n$个数的出栈方案数; $2n$个顶点连接, 线段两两不交的方案数.
+常见模型包括 $n$ 对合法括号、含 $n$ 个内部结点的有序满二叉树、$n\times n$ 方格中不过对角线的单调路径、凸 $(n+2)$ 边形的三角剖分、$n$ 个不同数依次入栈的出栈序列，以及圆上 $2n$ 点的不交完美匹配。
 \paragraph*{类卡特兰数}
-从 $(1,1)$ 出发走到 $(n,m)$,只能向右或者向上走,不能越过 $y=x$ 这条线(即保证 $x\geq y$ ),合法方案数是 $\binom{n+m-2}{n-1} - \binom{n+m-2}{n-2}$.
+从 $(1,1)$ 向右或向上走到 $(n,m)$，$n\ge m\ge1$。若始终要求 $x\ge y$，合法方案数为 $\binom{n+m-2}{m-1}-\binom{n+m-2}{m-2}$。反射原理见第 \pageref{bc:paths} 页。
 \subsubsection{Motzkin Numbers 1, 1, 2, 4, 9, 21, 51, 127, 323, 835\dots}
 圆上$n$点间画不相交弦的方案数. 选$n$个数$k_1,k_2,...,k_n\in\{-1,0,1\}$, 保证$\sum_i^ak_i(1\leq a\leq n)$非负且所有数总和为$0$的方案数. \[M_{n+1}=M_n+\sum_i^{n-1}M_iM_{n-1-i}=\frac{(2n+3)M_n+3nM_{n-1}}{n+3}\]
 \[M_n=\sum_{k=0}^{\lfloor n/2 \rfloor}\binom{n}{2k} \mathrm{Catalan}(k)\]

@@ -1,0 +1,43 @@
+\paragraph*{交错前缀} 将 $\binom nk=\binom{n-1}k+\binom{n-1}{k-1}$ 拆开，同一项出现两次且符号相反。对 $n\ge1$，$m\ge0$，
+\[
+ \sum_{k=0}^m(-1)^k\binom nk=(-1)^m\binom{n-1}m,\qquad
+ \sum_{k=r}^n(-1)^{k-r}\binom nk=\binom{n-1}{r-1}\quad(1\le r\le n).
+\]
+从生成函数看，前缀和相当于将 $(1-z)^n$ 除以 $1-z$。若没有交错符号，前缀和的母式改为 $(1+z)^n/(1-z)$，一般无法直接约去分母。
+
+\paragraph*{只选奇数项或偶数项} 把 $x$ 换成 $-x$ 后相加或相减即可。令 $\epsilon=0,1$，则
+\[
+ \sum_{k\equiv\epsilon\ (2)}\binom nk x^k
+ =\frac{(1+x)^n+(-1)^\epsilon(1-x)^n}{2}.
+\]
+取 $x=1$，$n\ge1$ 时两侧各有 $2^{n-1}$ 种。再对 $x$ 求导乘 $x$ 可得奇偶部分的带权和。若 $n=0$，只有偶数项 $1$。
+
+\paragraph*{任意同余类} 设 $\omega$ 的阶恰为 $d$，且 $d$ 可逆。对多项式 $A(z)=\sum a_kz^k$，利用几何级数的正交性，
+\[
+ \sum_{k\equiv r\ (d)}a_k x^k
+ =\frac1d\sum_{j=0}^{d-1}\omega^{-jr} A(\omega^j x).
+\]
+例如求 $\sum_{k\equiv r\ (d)}\binom nk c^k$，直接算右侧的 $(1+c\omega^j)^n$。若再带 $k^{\underline s}$，改为 $n^{\underline s}(c\omega^j)^s(1+c\omega^j)^{n-s}$（$s\le n$）。负指数 $\omega^{-jr}$ 先对 $d$ 取模。
+
+\paragraph*{没有合适的单位根} 在素数域 $\mathbb F_p$ 中要有 $d\mid p-1$，可用原根的 $(p-1)/d$ 次幂。若条件不满足，直接在 $R[z]/(z^d-1)$ 中快速幂。每轮将次数 $k$ 的项加到 $k\bmod d$，余式第 $r$ 项就是该同余类的和。朴素循环卷积时间 $O(d^2\log n)$，无需除法，也可用普通卷积后折回。
+
+\paragraph*{Lucas 与非零项数} $p$ 为素数，$n=\sum_i n_i p^i,\ k=\sum_i k_i p^i$。因 $(1+z)^p\equiv1+z^p$，
+\[
+ (1+z)^n\equiv\prod_i(1+z^{p^i})^{n_i},\qquad
+ \binom nk\equiv\prod_i\binom{n_i}{k_i}\pmod p.
+\]
+故第 $n$ 行有 $\prod_i(n_i+1)$ 项不被 $p$ 整除。$p=2$ 时，奇数项满足 \texttt{(n \& k) == k}，共有 $2^{\operatorname{popcount}(n)}$ 项。例如 $n=10=(1010)_2$ 时为 $k=0,2,8,10$。
+
+\paragraph*{Kummer 与进位} $0\le k\le n$，令 $s_p$ 为 $p$ 进制数字和。由 $v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor$，
+\[
+ v_p\binom nk=\frac{s_p(k)+s_p(n-k)-s_p(n)}{p-1}.
+\]
+即 $k$ 与 $n-k$ 相加的进位次数。若不少于 $e$，模 $p^e$ 答案为零。否则还需计算去掉 $p$ 因子的阶乘部分，不能直接对 $p^e$ 套 Lucas。
+
+\paragraph*{直接按余数写生成函数} 设 $c_n=\sum_{k\equiv r\ (d)}\binom nk t^k$，$0\le r<d$。按列求和后是等比级数，
+\[
+ \sum_{n\ge0}c_nz^n
+ =\frac1{1-z}\frac{(tz/(1-z))^r}{1-(tz/(1-z))^d}
+ =\frac{t^rz^r(1-z)^{d-r-1}}{(1-z)^d-t^dz^d}.
+\]
+因此也可直接从分母读递推，或用 Bostan--Mori 求单个远项。

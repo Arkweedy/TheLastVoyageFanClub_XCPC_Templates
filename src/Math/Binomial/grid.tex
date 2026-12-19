@@ -1,0 +1,42 @@
+\paragraph*{每一维各自反演} 若方案恰好有 $a$ 个坏行、$b$ 个坏列，选出 $i$ 行和 $j$ 列作为坏行坏列的方式数为 $\binom ai\binom bj$。设恰好计数为 $f_{a,b}$，钦定计数为 $g_{i,j}$。则
+\[
+ G(u,v)=F(1+u,1+v),\qquad
+ f_{a,b}=\sum_{i\ge a,j\ge b}(-1)^{i-a+j-b}\binom ia\binom jb g_{i,j}.
+\]
+只求没有坏行坏列时取 $G(-1,-1)$。要求整表可先逐行再逐列反演，卷积优化后时间 $O(nm(\log n+\log m))$。
+
+\paragraph*{CF1228E 型，每行每列都要出现指定色} 在 $n\times m$ 网格中每格选 $q$ 色之一。钦定 $i$ 行不能用指定色。仅看一列，所有填法为 $(q-1)^i q^{n-i}$，整列都没出现指定色的有 $(q-1)^n$ 种。因此答案为
+\[
+ \boxed{\displaystyle\sum_{i=0}^n(-1)^i\binom ni
+ \left((q-1)^i q^{n-i}-(q-1)^n\right)^m.}
+\]
+也可先写双重容斥，钦定 $j$ 列全坏，对列的和为 $\sum_j(-1)^j\binom mj A^{m-j}B^j=(A-B)^m$。无需除以 $q-1$。例如 $2\times2$ 二色时得 $9-2+0=7$ 种。可对调行列，枚举较短的一维。
+
+\paragraph*{P6076 型，再限制所有颜色出现} 每格可空或选 $c$ 色之一，要求每行每列非空且每种颜色出现。容斥掉 $k$ 种颜色，选 $i$ 行允许放物品，其余行强制为空。每列有 $(c-k+1)^i-1$ 种非空填法。
+\[
+ \sum_{k=0}^c(-1)^k\binom ck\sum_{i=0}^n(-1)^{n-i}\binom ni
+ \left((c-k+1)^i-1\right)^m .
+\]
+固定 $k$ 时顺次乘 $c-k+1$ 即可维护内层的底数，复杂度 $O((c+1)(n+1)\log(m+1))$。若先钦定 $t$ 个格子非空，给它们用满 $c$ 色的方案数则是 $c!S(t,c)$。
+
+\paragraph*{CF997C 型，出现整行或整列同色} $n\times m$ 的单色行、列可各自选颜色，但二者若都非空，所有被钦定的线必须因交点而同色。令 $h_{ij}$ 为固定 $i$ 行 $j$ 列为单色线时的方案数。
+\[
+ h_{ij}=\begin{cases}
+ q^{j+n(m-j)},&i=0,\\
+ q^{i+(n-i)m},&j=0,\\
+ q^{1+(n-i)(m-j)},&i,j>0 .
+ \end{cases}
+\]
+钦定数还需乘 $\binom ni\binom mj$。固定 $i>0$，对 $j$ 先套通式后修正 $j=0$，得到
+\[
+ \sum_{j=0}^m(-1)^j\binom mj h_{ij}
+ =q(q^{n-i}-1)^m+(q^i-q)q^{(n-i)m}.
+\]
+$i=0$ 时内层为 $(q^n-q)^m$。对 $i$ 再乘 $(-1)^i\binom ni$ 求和，再从 $q^{nm}$ 中扣除即得至少一条的答案。
+
+\paragraph*{恰有若干空行空列} 限定 $r$ 个空行、$s$ 个空列及 $t$ 个非空格。令 $a=n-r,b=m-s$，剩余矩形禁止空行空列，答案为
+\[
+ \binom nr\binom ms\sum_{i=0}^a\sum_{j=0}^b(-1)^{i+j}
+ \binom ai\binom bj\binom{(a-i)(b-j)}t.
+\]
+若每个非空格可独立染 $q$ 色，再乘 $q^t$。

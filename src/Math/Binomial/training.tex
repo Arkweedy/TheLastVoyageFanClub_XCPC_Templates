@@ -1,0 +1,35 @@
+\paragraph*{ARC190 B 型，杨辉三角上的移动窗口} 固定 $n,a$，$a$ 按 $0$ 基编号。对每个 $1\le k\le n$ 求
+\[
+ W_k(a)=\sum_{j=0}^{k-1}\binom{n-k}{a-j}
+ =[z^a](1+z)^{n-k}\frac{1-z^k}{1-z},\qquad W_0(a)=0.
+\]
+一行直接求和要 $O(k)$。把上一行 $W_{k-1}$ 用 Pascal 递推拆到本行，得到两个长度为 $k-1$ 的窗口。中间的项都出现两遍，左右端点各少一次。
+\[
+ 2W_k(a)=W_{k-1}(a)+\binom{n-k}{a-k+1}+\binom{n-k}a .
+\]
+$k=1$ 时两个端点相同，仍要加两次。也可从 $2(1-z^k)-(1+z)(1-z^{k-1})=(1-z)(1+z^{k-1})$ 直接读出。若模数为偶数，改从 $W_n(a)=[0\le a<n]$ 倒推，便不需要除以 $2$。预处理组合数后所有窗口共 $O(n)$。\href{https://atcoder.jp/contests/arc190/editorial/11768}{ARC190 B} 中两个坐标分别维护 $W_k(a),W_k(b)$，合成 $D_k=4^{k-1}W_k(a)W_k(b)$，再取 $D_k-D_{k-1}$，约定 $D_0=0$。
+
+\paragraph*{CF2239D 型，带偏移的交错幂和} 对 $d,r\ge0$ 定义
+\[
+ B_d(x,r)=\sum_{i=0}^r(-1)^i\binom ri(x-i)^d
+ =d![z^d]\,e^{xz}(1-e^{-z})^r
+ =d![z^d]\,e^{(x-r)z}(e^z-1)^r.
+\]
+若 $x\ge r$ 为整数，这计把 $d$ 个不同元素放入 $x$ 个有名盒且指定的 $r$ 个盒均非空。若 $d<r$ 答案为零，若 $x=r$ 得 $r!S(d,r)$。CF2239D 的求和取 $d=x=n-1,r=n-m$，再乘外层 $(n-1)\binom nm$。把强制非空盒与任意盒分开写，就能看出偏移量的来源。
+
+\paragraph*{首尔站 C 型，矩阵幂套容斥} 记
+$M_q=\left(\begin{smallmatrix}1&1\\ q&1\end{smallmatrix}\right)$，令 $u_n(q)$ 是 $M_q^n$ 第一列之和。令 $J=M_q-I$，则 $J^2=qI$。展开 $(I+J)^n$，合并对应同一个 $q^j$ 的偶次项和奇次项，
+\[
+ u_n(q)=\sum_{j\ge0}\binom{n+1}{2j}q^j,\qquad
+ \sum_{n\ge0}u_n(q)z^n=\frac{1+(q-1)z}{(1-z)^2-qz^2}.
+\]
+所以 $\sum_{i=0}^k(-1)^i\binom ki u_n(k-i)=k!\sum_{j\ge k}\binom{n+1}{2j}S(j,k)$。当 $2k>n+1$ 时必为零。$n$ 极大、$k$ 较小时，仍可枚举 $i$ 并做矩阵快速幂，不必展开长达 $n$ 的序列。
+
+\paragraph*{独立几何等待时间} 若 $X_1,\ldots,X_n$ 独立，每次成功概率 $p>0$，首次成功的取值从 $1$ 开始。令 $q=1-p$。用尾和与二项式定理，
+\[
+ \mathbb E\max_i X_i=\sum_{t\ge0}\bigl(1-(1-q^t)^n\bigr)
+ =\sum_{k=1}^n(-1)^{k-1}\binom nk\frac1{1-q^k}.
+\]
+若改用最小值，$k$ 个变量同时未成功的概率为 $q^{kt}$，对 $t$ 求和得到同一个分母。每轮只能从所有对象中选一个时，等待时间通常相关，不能直接乘各自的分布函数。
+
+\paragraph*{另一种角度} 首尔站的矩阵满足 $M_q^2=2M_q+(q-1)I$。也可从分母直接读出 $u_0=1,u_1=1+q$，$u_n=2u_{n-1}+(q-1)u_{n-2}$。若一般项可写为 $u(q)=\sum_j c_jq^j$，把每个 $q^j$ 替换成 $k!S(j,k)$ 就完成了对 $k$ 个标记的容斥。

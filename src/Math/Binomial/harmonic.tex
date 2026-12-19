@@ -1,0 +1,43 @@
+\paragraph*{分母带 $k+a$} 对整数 $a\ge1$，把 $1/(k+a)$ 写成 $\int_0^1t^{k+a-1}\,dt$。交换有限求和与积分，可以一次消掉整个二项式和。
+\[
+ \sum_{k=0}^n\binom nk\frac{x^k}{k+a}
+ =\int_0^1t^{a-1}(1+xt)^n\,dt,\qquad
+ \sum_{k=0}^n\frac{(-1)^k}{k+a}\binom nk
+ =\frac{n!}{a(a+1)\cdots(a+n)}.
+\]
+后式令 $x=-1$，分部积分 $n$ 次即得。令 $a=1$，也可直接吸收分母，得到
+\[
+ \sum_{k=0}^n\frac{\binom nk}{k+1}x^k
+ =\frac{(1+x)^{n+1}-1}{(n+1)x},\qquad
+ \sum_{k=0}^n\frac{\binom nk}{k+1}=\frac{2^{n+1}-1}{n+1}.
+\]
+$x=0$ 时首式取常数项 $1$。更一般地，$\binom nk/\binom{k+r}r=\binom{n+r}{k+r}/\binom{n+r}r$，从而可改成普通二项式前缀或后缀和。
+
+\paragraph*{去掉零次项再积分} 记 $H_n=\sum_{j=1}^n1/j$，$H_n^{(2)}=\sum_{j=1}^n1/j^2$，$H_0=0$。将 $1-(1-x)^n$ 除以 $x$，用等比求和写成 $\sum_{i=0}^{n-1}(1-x)^i$，从 $0$ 积到 $1$ 得
+\[
+ \sum_{k=1}^n\frac{(-1)^{k-1}}k\binom nk=H_n,\qquad
+ \sum_{k=1}^n\frac{(-1)^{k-1}}{k^2}\binom nk
+ =\sum_{j=1}^n\frac{H_j}j=\frac{H_n^2+H_n^{(2)}}2.
+\]
+第二式可对相邻的 $n$ 作差，用 Pascal 递推得到 $H_n/n$ 再累加。若分子不交错，则 $\sum_{k=1}^n\binom nk/k=\sum_{j=1}^n(2^j-1)/j$。
+
+\paragraph*{对上标求导} 对 $(1-z)^{-a}$ 关于 $a$ 求导，再取 $a=r+1$。对数来自幂函数，调和数来自系数中的连乘。
+\[
+ [z^n]\frac{-\log(1-z)}{(1-z)^{r+1}}=\binom{n+r}r(H_{n+r}-H_r),\quad
+ \sum_{n\ge0}H_n z^n=\frac{-\log(1-z)}{1-z}.
+\]
+再乘 $(1-z)^{-1}$ 得 $\sum_{k=0}^n H_k=(n+1)H_n-n$。用 $H_k=\int_0^1(1-t^k)/(1-t)\,dt$ 得 $\sum_{k=1}^n(-1)^{k-1}\binom nk H_k=1/n$（$n\ge1$）。
+
+\paragraph*{昆明站 C 型，独立均匀增量} 每次独立取 $U_i\sim U[0,b]$，$b>0$。令 $T$ 为总和首次超过 $1$ 的步数。缩放后记 $a=1/b$。非负单纯形 $\sum x_i\le a$ 的体积为 $a^n/n!$，钦定 $j$ 维超过 $1$ 后平移这 $j$ 维，得到
+\[
+ \Pr(T>n)=\frac1{n!}\sum_{j=0}^{\min(n,\lfloor a\rfloor)}
+ (-1)^j\binom nj(a-j)^n.
+\]
+换序用固定下标的指数生成函数 $\sum_{n\ge j}\binom nj x^n/n!=x^j e^x/j!$，于是
+\[
+ \mathbb E T=\sum_{n\ge0}\Pr(T>n)
+ =\sum_{j=0}^{\lfloor a\rfloor}(-1)^j\frac{(a-j)^j}{j!}e^{a-j}.
+\]
+$b=1$ 时得 $e$。取 $a$ 很大时各项相消可能损失精度，浮点实现需注意误差。
+
+\paragraph*{再求一次参数导数} 在实数 $a>0$ 下对本页首式的交错和关于 $a$ 微分，代回 $a=1$，得到 $\sum_{k=0}^n(-1)^k\binom nk/(k+1)^2=H_{n+1}/(n+1)$。若分母有两个不同的一次因子，先用 $1/((k+a)(k+b))=(1/(k+a)-1/(k+b))/(b-a)$ 拆开。

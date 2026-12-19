@@ -1,0 +1,47 @@
+先圈出求和指标。固定上标就看杨辉三角的一行，固定下标就看一列。两个下标相加固定时做卷积，相差固定时先翻转一个因子。这里 $[z^n]F$ 表示 $z^n$ 的系数，$[P]$ 为命题的指示量，约定 $0^0=1$。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+式子或约束 & 先试哪一步 & 页码\\
+\midrule
+$\binom nk,\binom nr,\binom{r+k}k$ & 区分变量，选行、列或负二项式 & \pageref{bc:guide}\\
+$k\binom nk,\binom nk\binom kr$ & 先挑特殊元素，再选普通元素 & \pageref{bc:choose}\\
+$\binom ak\binom b{m-k}$、平方和 & 范德蒙德，错位翻下标，带权加标记 & \pageref{bc:vandermonde}\\
+$\binom ka\binom{n-k}b$、阶梯求和 & 两列相乘，区间改成前缀之差 & \pageref{bc:prefix}\\
+$k^d$、交错符号乘多项式 & 下降幂、差分、牛顿插值 & \pageref{bc:moments}\\
+$\binom nk a_k$ 或 $\binom kn a_k$ & 二项式变换，分别用卷积、差卷积 & \pageref{bc:transform}\\
+钦定若干条件，求恰好或至少 & 标记已有条件的子集，令 $y=1+u$ & \pageref{bc:sieve}\\
+行、列、颜色同时限制 & 分维容斥，识别能用二项式定理的一层 & \pageref{bc:grid}\\
+有上下界的和、限量背包 & 平移下界，分子容斥，分母无限选 & \pageref{bc:bounds}\\
+奇偶、余数、模素数 & 单位根筛、循环卷积、按位拆分 & \pageref{bc:filter}\\
+$1/(k+a)$、$H_k$、连续概率 & 积分、参数求导或用指数生成函数 & \pageref{bc:harmonic}\\
+$\binom{2n}n$、格路和括号序列 & 平方根生成函数与反射原理 & \pageref{bc:paths}\\
+$\binom{pn+r}n$、树形递推 & 拉格朗日反演，先确定被取幂的级数 & \pageref{bc:lagrange}\\
+选定个数又限制总和或逆序对 & 用 $q$ 记录代价，做矩形内分拆 & \pageref{bc:qbinom}\\
+行号与窗口一起变、矩阵幂 & Pascal 移窗、把有限差分提进生成函数 & \pageref{bc:training}\\
+一次翻转恰好 $a$ 个位置 & 齐次化，改用和与差为变量 & \pageref{bc:flip}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph*{行与列的母式} 普通生成函数用 $[z^n]$ 读数，指数生成函数用 $n![z^n]$ 读数。固定非负整数 $r$，各行从 $n=0$ 开始。
+\[
+\begin{array}{c|c|c}
+ a_n & \sum_{n\ge0}a_n z^n & \sum_{n\ge0}a_n z^n/n!\\ \hline
+ \binom nr & z^r/(1-z)^{r+1} & z^r e^z/r!\\
+ \binom{n+r}r & (1-z)^{-r-1} & e^z\sum_{j=0}^r\binom rj z^j/j!
+\end{array}
+\]
+固定 $n$ 时 $\sum_k\binom nk x^k=(1+x)^n$。同时记录行列得
+$\sum_{n,k\ge0}\binom nk z^n x^k=1/(1-z-xz)$。先取 $[x^r]$ 就是上表第一行的普通生成函数。
+
+\paragraph*{越界与负上标} 普通计数中 $n\ge0$，若 $k<0$ 或 $k>n$ 则 $\binom nk=0$。广义展开另用 $\binom\alpha k=\alpha^{\underline k}/k!$，其中 $\alpha^{\underline k}=\alpha(\alpha-1)\cdots(\alpha-k+1)$，空积为 $1$。
+\[
+ (1+z)^\alpha=\sum_{k\ge0}\binom\alpha k z^k,\quad
+ \binom{-r}k=(-1)^k\binom{r+k-1}k,\quad
+ [z^k](1-z)^{-r}=\binom{r+k-1}k\quad(r\ge1).
+\]
+下标为负的普通幂级数系数一律取零。模运算中，含除法的式子要先确认分母可逆，整式恒等式可先在整数上消去分母再取模。
+
+\paragraph*{系数操作} 设 $A(z)=\sum a_nz^n$。$z^rA$ 将下标右移 $r$，$A(cz)$ 给第 $n$ 项乘 $c^n$，$zA'$ 乘 $n$，$A/(1-z)$ 取前缀和。若 $B(0)=0$，则 $[z^n]A(B(z))=\sum_{k=0}^n a_k[z^n]B(z)^k$。需要先选大小再分配标号时，用指数生成函数相乘，最后记得乘回 $n!$。参见 \href{https://dlmf.nist.gov/26.3}{DLMF 26.3}。
