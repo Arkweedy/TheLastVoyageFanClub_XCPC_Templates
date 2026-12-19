@@ -1,0 +1,48 @@
+遇到“求方案数”，先写清楚一个方案由什么组成。交换两个位置、重命名颜色、改变放入顺序，分别会不会产生新方案？接着找一个能唯一还原方案的拆法。下表按题目中的限制查找。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+题面特征 & 先确定什么 & 页码\\
+\midrule
+球和盒子能否区分 & 看标号、是否可空、每盒容量 & \pageref{mc:guide}\\
+同余式、完整周期、区间解数 & 用最大公约数分出可达余数 & \pageref{mc:linear}\\
+每项有上下界，长度可变 & 分子处理上界，分母给递推 & \pageref{mc:sum}\\
+总和给定且最大公约数恰为 $g$ & 先数全部是 $d$ 的倍数，再反演 & \pageref{mc:gcd}\\
+均匀选约数，操作若干次 & 拆质因子指数，逐维做后缀和 & \pageref{mc:divisor}\\
+分数可重复，等比缩放不变 & 剥掉一个最大值或整体放大 & \pageref{mc:dyadic}\\
+映射与一个置换可交换 & 每个源环只选一个起点的像 & \pageref{mc:maps}\\
+模合数的乘法置换 & 按最大公约数分层，同层等长 & \pageref{mc:composite}\\
+映射有环又有树 & 先合并子树，再检查环上的闭合 & \pageref{mc:functional}\\
+旋转或翻转后视作同一方案 & 数不动点，原始周期再做反演 & \pageref{mc:necklace}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph*{十二重计数法} 将 $n$ 个球放入 $m$ 个盒子，每个球恰进一个盒子。下表取 $n,m\ge1$，同一盒中不计先后。$S(n,j)$ 是第二类斯特林数，$p_j(n)$ 是把 $n$ 分拆成恰好 $j$ 个正整数的无序方案数，$p_{\le m}(n)=\sum_{j=0}^m p_j(n)$。
+\begin{center}
+\begingroup
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+球 & 盒 & 任意放 & 每盒至多一个 & 每盒至少一个\\
+\midrule
+不同 & 不同 & $m^n$ & $m^{\underline n}$ & $m!S(n,m)$\\
+相同 & 不同 & $\binom{n+m-1}{m-1}$ & $\binom mn$ & $\binom{n-1}{m-1}$\\
+不同 & 相同 & $\sum_{j=0}^m S(n,j)$ & $[n\le m]$ & $S(n,m)$\\
+相同 & 相同 & $p_{\le m}(n)$ & $[n\le m]$ & $p_m(n)$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{center}
+
+\paragraph*{恰有 $r$ 个非空盒} 盒子不同就先乘 $\binom mr$，再按表中最后一列把 $m$ 换成 $r$。盒子相同则空盒没有身份，直接取 $S(n,r)$ 或 $p_r(n)$。例如 $3$ 个不同球进 $2$ 个相同盒，共 $S(3,1)+S(3,2)=4$ 种。若 $n=0$，允许空盒时只有一种空放法。
+
+\paragraph*{每盒容量属于 $D$} 对有名盒，把每盒允许的大小列出来。球相同时只记大小，球不同时还要分配标号。恰有 $m$ 个盒时分别取
+\[
+ [z^n]\left(\sum_{j\in D}z^j\right)^m,\qquad
+ n![z^n]\left(\sum_{j\in D}\frac{z^j}{j!}\right)^m .
+\]
+对无名非空盒，令 $D_+=D\setminus\{0\}$。恰有 $r$ 个非空盒时，相同球取 $[z^ny^r]\prod_{j\in D_+}(1-yz^j)^{-1}$，不同球取 $n![z^n](\sum_{j\in D_+}z^j/j!)^r/r!$。允许空盒就累加 $0\le r\le m$。相同球的相同大小盒子可以互换，直接把有名盒答案除以 $m!$ 会漏计。
+
+\paragraph*{例} $4$ 个不同球均分给两个盒子。盒子有编号时先给第一盒选两个球，有 $\binom42=6$ 种。盒子无编号时，每个分组被标了两次，答案为 $3$。若连球也相同，两个大小为 $2$ 的组只有一种分拆。

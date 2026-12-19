@@ -1,0 +1,39 @@
+\paragraph*{CF603B 扩展} 设 $M\ge2$，$\gcd(k,M)=1$，求满足 $f(kx\bmod M)\equiv kf(x)\pmod M$ 的映射 $f:\mathbb Z_M\to\mathbb Z_M$ 的个数。这里输入和输出都按 $M$ 取模，函数不要求单射。乘 $k$ 仍是置换，但非零点不一定能约去。
+
+\paragraph*{第一步，按点的加法阶分层} 点 $x$ 回到自身的条件为 $(k^\ell-1)x\equiv0\pmod M$。设 $g=\gcd(x,M)$，$d=M/g$，先除掉公因子 $g$，便可以在模 $d$ 下约去 $x/g$。
+\[
+ k^\ell x\equiv x\pmod M\quad\Longleftrightarrow\quad k^\ell\equiv1\pmod d.
+\]
+每个 $d\mid M$ 对应 $\varphi(d)$ 个点，形式为 $(M/d)u$，其中 $u$ 遍历模 $d$ 的可逆剩余类。它们都在这一层内循环，环长为 $\ell_d=\operatorname{ord}_d(k)$，有 $\varphi(d)/\ell_d$ 个环。约定 $\ell_1=1$，这一层只含 $0$。
+
+\paragraph*{第二步，起点的像不必同层} 源环长为 $\ell$，只需其代表的像 $y$ 满足 $(k^\ell-1)y\equiv0\pmod M$。由第 \pageref{mc:linear} 页的同余解数，合法像共有 $H_\ell=\gcd(k^\ell-1,M)$ 个。于是
+\[
+ \boxed{\displaystyle\#f=\prod_{d\mid M}
+ H_{\ell_d}^{\,\varphi(d)/\ell_d}.}
+\]
+$H_\ell$ 也等于所有环长整除 $\ell$ 的层的点数之和。特别地，$f(0)$ 有 $\gcd(k-1,M)$ 种选择，不能默认它一定为零。$k=1$ 时所有环都是单点，答案退化为 $M^M$。
+
+\paragraph*{例，$M=8,k=3$} $0,4$ 是不动点，另有 $(2,6),(1,3),(5,7)$。表中最后一列按该层源环的个数取幂。
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$d$ & 点集 & $\ell_d$ & 源环数 & 每环可选像 & 本层贡献\\
+\midrule
+$1$ & $\{0\}$ & $1$ & $1$ & $2$ & $2$\\
+$2$ & $\{4\}$ & $1$ & $1$ & $2$ & $2$\\
+$4$ & $\{2,6\}$ & $2$ & $1$ & $8$ & $8$\\
+$8$ & $\{1,3,5,7\}$ & $2$ & $2$ & $8$ & $64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+总数 $2^2\cdot8^3=2048$。要求双射时先合并相同环长，得 $2!\cdot3!\cdot2^3=96$。原分层只用于求出环长，不能限制同长环跨层配对。
+
+\paragraph*{显式枚举} 若 $M$ 个点可以开数组，直接从每个未访问点沿 $x\mapsto kx\bmod M$ 走完一环，记录环长直方图 $a_\ell$。再对每个 $d$ 将 $d a_d$ 加到所有倍数位置，得到 $H_\ell$。共 $O(M\log M)$ 时间、$O(M)$ 空间。若计数另对 $P$ 取模，点的转移和环长仍由 $M$ 决定，只有答案的乘法与幂运算按 $P$ 做。
+
+\paragraph*{输出可以用不同的模数} 若 $f:\mathbb Z_M\to\mathbb Z_R$ 满足 $f(kx)=af(x)+b\pmod R$，仍要求源映射中 $\gcd(k,M)=1$。设 $B(y)=ay+b$，在同一个源环上走 $\ell$ 步，有
+\[
+ B^\ell(y)=a^\ell y+b(1+a+\cdots+a^{\ell-1}).
+\]
+令 $S_\ell=1+a+\cdots+a^{\ell-1}$，$g_\ell=\gcd(a^\ell-1,R)$。首尾相接要求 $(a^\ell-1)y\equiv-bS_\ell\pmod R$，所以每环贡献改成 $g_\ell[g_\ell\mid bS_\ell]$。可按 $(A,S)\gets(aA,aS+1)$ 从 $(1,0)$ 开始递推幂与几何和，过程只需模 $R$，不要求 $a-1$ 可逆。
+
+例如 $B(y)=1-y\bmod 4$ 是无不动点的对合。每个偶环都可任选四个起点之一，任何奇环都会导致无解。特别地，源有点 $0$ 固定时，只检查这一点就能判零。

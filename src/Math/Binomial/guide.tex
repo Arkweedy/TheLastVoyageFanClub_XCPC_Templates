@@ -1,5 +1,6 @@
-先圈出求和指标。固定上标就看杨辉三角的一行，固定下标就看一列。两个下标相加固定时做卷积，相差固定时先翻转一个因子。这里 $[z^n]F$ 表示 $z^n$ 的系数，$[P]$ 为命题的指示量，约定 $0^0=1$。
+固定上标看行，固定下标看列。下标和固定时做卷积，差固定时先翻转一项。这里 $[z^n]F$ 表示 $z^n$ 的系数，$[P]$ 为命题的指示量，约定 $0^0=1$。
 
+\begingroup\renewcommand{\arraystretch}{0.97}
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}lXr@{}}
 \toprule
@@ -21,9 +22,11 @@ $\binom{pn+r}n$、树形递推 & 拉格朗日反演，先确定被取幂的级�
 选定个数又限制总和或逆序对 & 用 $q$ 记录代价，做矩形内分拆 & \pageref{bc:qbinom}\\
 行号与窗口一起变、矩阵幂 & Pascal 移窗、把有限差分提进生成函数 & \pageref{bc:training}\\
 一次翻转恰好 $a$ 个位置 & 齐次化，改用和与差为变量 & \pageref{bc:flip}\\
+固定左括号、任意前缀 & 反射原理与未闭合括号的分段 & \pageref{bc:brackets}\\
+排名、第 $K$ 小、随机生成 & 按剩余位置与当前高度数补全方案 & \pageref{bc:bracket_rank}\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{center}\endgroup
 
 \paragraph*{行与列的母式} 普通生成函数用 $[z^n]$ 读数，指数生成函数用 $n![z^n]$ 读数。固定非负整数 $r$，各行从 $n=0$ 开始。
 \[
@@ -44,4 +47,4 @@ $\sum_{n,k\ge0}\binom nk z^n x^k=1/(1-z-xz)$。先取 $[x^r]$ 就是上表第一
 \]
 下标为负的普通幂级数系数一律取零。模运算中，含除法的式子要先确认分母可逆，整式恒等式可先在整数上消去分母再取模。
 
-\paragraph*{系数操作} 设 $A(z)=\sum a_nz^n$。$z^rA$ 将下标右移 $r$，$A(cz)$ 给第 $n$ 项乘 $c^n$，$zA'$ 乘 $n$，$A/(1-z)$ 取前缀和。若 $B(0)=0$，则 $[z^n]A(B(z))=\sum_{k=0}^n a_k[z^n]B(z)^k$。需要先选大小再分配标号时，用指数生成函数相乘，最后记得乘回 $n!$。参见 \href{https://dlmf.nist.gov/26.3}{DLMF 26.3}。
+\paragraph*{系数操作} 设 $A(z)=\sum a_nz^n$。$z^rA$ 将下标右移 $r$，$A(cz)$ 给第 $n$ 项乘 $c^n$，$zA'$ 乘 $n$，$A/(1-z)$ 取前缀和。若 $B(0)=0$，则 $[z^n]A(B(z))=\sum_{k=0}^n a_k[z^n]B(z)^k$。需要先选大小再分配标号时，用指数生成函数相乘，最后记得乘回 $n!$。参见 \href{https://dlmf.nist.gov/26.3}{DLMF 26.3}。基本计数模型见第 \pageref{mc:guide} 页。

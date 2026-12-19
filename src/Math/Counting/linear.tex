@@ -1,0 +1,39 @@
+\paragraph*{一个完整剩余系} 给定 $n>0$，记 $g=\gcd(a,n)$。把 $a,n$ 写成 $ga',gn'$，其中 $\gcd(a',n')=1$。于是
+\[
+ ax\equiv0\pmod n\quad\Longleftrightarrow\quad n'\mid a'x
+ \quad\Longleftrightarrow\quad n'\mid x.
+\]
+在 $0\le x<n$ 中，解为 $0,n',2n',\ldots,(g-1)n'$，共 $g$ 个。更一般地，
+\[
+ \boxed{\ \#\{x\bmod n:ax\equiv b\pmod n\}=g[g\mid b].\ }
+\]
+必要性来自 $g\mid ax$。若 $g\mid b$，约去 $g$ 后在模 $n'$ 下有唯一解 $x_0\equiv (a')^{-1}(b/g)$。原方程全部整数解为 $x=x_0+tn'$。$n'=1$ 时直接取 $x_0=0$，包括 $a=0$ 且 $n\mid b$ 的情况。
+
+\paragraph*{限制在任意闭区间} 取 $0\le x_0<n'$。若有解且 $L\le R$，则
+\[
+ \#\{L\le x\le R\}=
+ \left\lfloor\frac{R-x_0}{n'}\right\rfloor-
+ \left\lfloor\frac{L-1-x_0}{n'}\right\rfloor .
+\]
+例如 $6x\equiv9\pmod{15}$ 化为 $x\equiv4\pmod5$，在 $[-7,12]$ 内有 $-6,-1,4,9$。C++ 的有符号除法向零截断，负数需用向下取整。计算 $L-1$ 等差值时先扩宽类型。
+
+\paragraph*{只问能出现几种余数} 映射 $x\mapsto ax+b\bmod n$ 的像是所有模 $g$ 等于 $b$ 的余数，共 $n/g$ 种，每种有 $g$ 个原像。连续输入 $t$ 个整数只会出现 $\min(t,n/g)$ 种余数，每种出现 $\lfloor t/(n/g)\rfloor$ 或 $\lceil t/(n/g)\rceil$ 次。若问 $ax\equiv ay\pmod n$ 的有序剩余对数，先任选 $x$ 再选同一原像集合的 $y$，答案为 $ng$。
+
+\paragraph*{多变量，均枚举完整剩余系} 设 $t\ge1$，$d=\gcd(n,a_1,\ldots,a_t)$。则
+\[
+ \#\left\{(x_1,\ldots,x_t)\in(\mathbb Z/n\mathbb Z)^t:
+ \sum_i a_ix_i\equiv b\pmod n\right\}=d\,n^{t-1}[d\mid b].
+\]
+由 Bézout 等式，所有 $d$ 的倍数都可达。任意两个可达余数之间可平移一组解建立双射，所以把 $n^t$ 组输入均分给 $n/d$ 个余数即可。若每个变量仅取一段区间，均分性质可能失效。
+
+\paragraph*{变量并非完整周期} 给 $x_i$ 的候选集 $D_i$，构造 $P_i(z)=\sum_{x\in D_i}z^{(a_ix\bmod n)}$。在 $z^n=1$ 下相乘，$[z^{b\bmod n}]\prod_iP_i$ 就是答案。大区间可以先剥离完整周期，再单独处理尾段。
+
+\paragraph*{多个同余式约束同一个数} 逐个化成 $x\equiv r_i\pmod{m_i}$。两个约束兼容当且仅当 $\gcd(m_1,m_2)\mid r_1-r_2$，合并后周期为最小公倍数。用 exCRT 逐次合并，最后代入区间式。
+
+\paragraph*{乘积同余} 在完整剩余系内数有序对 $xy\equiv b\pmod n$。先固定 $x$，记 $d=\gcd(x,n)$。满足这个最大公约数的 $x$ 有 $\varphi(n/d)$ 个，每个对应 $d[d\mid b]$ 个 $y$，故
+\[
+ \#(x,y)=\sum_{d\mid\gcd(b,n)}d\,\varphi(n/d).
+\]
+若 $b$ 与 $n$ 互质，只有 $d=1$ 有贡献，答案是 $\varphi(n)$。若 $b=0,n=6$，按 $d=1,2,3,6$ 分类，贡献为 $2,4,3,6$，共 $15$ 对，不能只数含零的两行或两列。
+
+\paragraph*{限制 $x$ 的最大公约数} 若另要求 $\gcd(x,n)=d$，先判 $d\mid n$，写成 $x=du$。对 $u$ 必须与 $n/d$ 互质这一条件使用容斥。每选一个 $e\mid n/d$，钦定 $u=ev$ 后就在模 $n/(de)$ 的完整剩余系上计数。若 $de\nmid b$ 贡献为零，否则取 $av\equiv b/(de)\pmod{n/(de)}$ 的解数乘 $\mu(e)$ 并累加。
