@@ -1,0 +1,31 @@
+\textbf{用法}\quad 与上一份同名，二选一抄。点编号为 $[0,n)$，从 $1$ 编号时开 $n+1$ 个点。
+\verb|addEdge(u,v,cap,cost)| 加有向边，最后一项是单位费用。初始正容量边费用均非负时，
+保留全零势能，建完图直接调用 \verb|g.flow(s,t)|。
+
+\textbf{有负费用边}\quad 建完图、首次增广前调用文末的 \verb|initPotential(g)|。
+双向 Dijkstra 要求每条残量边的约化费用 $w(u,v)+h[u]-h[v]\ge 0$。
+令所有 $h$ 初值为 $0$，相当于从超级源向每个点连一条零费用边。
+用 Bellman--Ford 松弛正残量边，收敛时 $h[v]\le h[u]+w(u,v)$，直接用最短距离作势能。
+第 $n$ 轮仍有更新说明存在负环，函数返回 \verb|false|，需先消负环，不能直接增广。
+初始化最坏耗时 $O(nm)$。
+
+\textbf{DAG 快速初始化}\quad 若初始正容量边构成 DAG，可用拓扑 DP 代替 \verb|initPotential|。
+从全零势能出发，按拓扑序枚举每个点 $u$，对每条正容量出边 $(u,v,w)$ 执行
+\verb|g.h[v] = std::min(g.h[v], g.h[u] + w)|。只需一遍，耗时 $O(n+m)$。
+
+下例两条路径共用容量为 $1$ 的边 $0\to 1$。若直接用零势能，双向搜索会在找到费用为 $1$
+的路径后提前结束，漏掉经 $2$ 到达汇点的零费用路径。
+
+\begin{minted}[linenos=false]{cpp}
+MinCostFlow<long long> g(4);
+g.addEdge(0, 1, 1, 0);  g.addEdge(1, 3, 1, 1);
+g.addEdge(1, 2, 1, 2);  g.addEdge(2, 3, 1, -2);
+if (initPotential(g)) {          // h = {0, 0, 0, -2}
+    auto [f, c] = g.flow(0, 3);  // f = 1, c = 0，走 0 -> 1 -> 2 -> 3
+}
+\end{minted}
+
+\textbf{注意}\quad \verb|flow| 返回本次新增流量和费用，保留流量与势能。
+\verb|g.e[i].flow| 为第 $i$ 条原边的当前流量（从 $0$ 计）。增广后若加边，先重新初始化势能，
+此时还要松弛有流量的边对应的反向边，费用取反。换图用 \verb|g.init(n)|。
+容量、距离、势能和总费用共用有符号类型 \verb|T|，注意中间运算溢出，有限距离须小于 \verb|inf|。
